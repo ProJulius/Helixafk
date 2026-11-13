@@ -1,0 +1,54 @@
+/*
+ * Helix AFK design tokens
+ * -----------------------
+ * Raw values live here once. `global.css` maps them into Tailwind theme
+ * variables with `@theme inline`, so utilities and plain CSS stay in sync.
+ *
+ * Contrast notes (WCAG 2.2 AA, normal text needs 4.5:1 on cream #FFF9F6):
+ *   ink       12.9:1  on rose
+ *   body       6.4:1  on cream
+ *   muted-text 5.1:1  on cream  <- use for anything below 18px
+ *   muted      3.5:1  on cream  <- decorative or >=24px only
+ *   accent     3.8:1  on cream  <- fills/icons only, never small text
+ *   berry      6.2:1  on cream  <- links and small accent text
+ */
+
+:root {
+  /* Palette */
+  --rose: #f6d9e3;
+  --rose-deep: #f4cbd9;
+  --cream: #fff9f6;
+  --panel: #fbeaf0;
+  --ink: #2a1720;
+  --body-text: #6f5560;
+  --muted: #9a7f89;
+  --muted-text: #7e6470;
+  --accent: #d94f7a;
+  --berry: #a92f58;
+  --border: #e7c9d4;
+
+  /* Typography */
+  --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "DM Serif Display", "Iowan Old Style", Georgia, serif;
+  --font-code: "Cascadia Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Layout */
+  --page-max: 75rem;
+  --gutter: 1.25rem;
+  --section-y: 4.5rem;
+  --nav-h: 4.75rem;
+
+  /* Radii and elevation */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 18px 40px -24px rgb(42 23 32 / 0.28);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gutter: 2.5rem;
+    --section-y: 7rem;
+  }
+}

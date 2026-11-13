@@ -1,0 +1,140 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+
+const links = [
+  { label: "Features", href: "/features" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Documentation", href: "/docs" },
+];
+---
+
+<header
+  data-site-nav
+  class="sticky top-0 z-50 border-b border-border/70 bg-cream/85 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-[var(--nav-h)] w-full max-w-[var(--page-max)] items-center justify-between gap-6 px-5 md:px-10">
+    <a href="/" class="flex items-center gap-3 no-underline" aria-label="Helix AFK home">
+      <img
+        src="/brand/helix-logo.png"
+        alt=""
+        width="34"
+        height="34"
+        class="h-[34px] w-[34px] shrink-0"
+      />
+      <span class="font-sans text-[19px] font-bold tracking-tight text-ink">Helix AFK</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={active === link.label ? "page" : undefined}
+          class:list={[
+            "text-[15px] no-underline transition-colors duration-200 hover:text-ink",
+            active === link.label ? "font-semibold text-berry" : "text-body",
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="/pricing">Get Helix</Button>
+    </div>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <Button href="/pricing" size="sm">
+        Get Helix
+      </Button>
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+        class="group -mr-2 grid h-11 w-11 place-items-center rounded-full text-ink"
+      >
+        <span class="relative block h-4 w-5" aria-hidden="true">
+          <span class="menu-bar menu-bar-top"></span>
+          <span class="menu-bar menu-bar-middle"></span>
+          <span class="menu-bar menu-bar-bottom"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" data-menu hidden class="border-t border-border bg-cream lg:hidden">
+    <nav aria-label="Mobile" class="mx-auto w-full max-w-[var(--page-max)] px-5 py-4 md:px-10">
+      <ul class="flex flex-col">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={active === link.label ? "page" : undefined}
+              class:list={[
+                "flex min-h-12 items-center border-b border-border/60 text-[17px] no-underline",
+                active === link.label ? "font-semibold text-berry" : "text-ink",
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="pt-5">
+        <Button href="/pricing" class="w-full">
+          Get Helix
+        </Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline src="/scripts/site.js" defer></script>
+
+<style>
+  .menu-bar {
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background-color: currentColor;
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .menu-bar-top {
+    top: 0;
+  }
+
+  .menu-bar-middle {
+    top: 7px;
+  }
+
+  .menu-bar-bottom {
+    bottom: 0;
+  }
+
+  [aria-expanded="true"] .menu-bar-top {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  [aria-expanded="true"] .menu-bar-middle {
+    opacity: 0;
+  }
+
+  [aria-expanded="true"] .menu-bar-bottom {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+</style>

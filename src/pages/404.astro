@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Container from "../components/Container.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout
+  title="Page not found — Helix AFK"
+  description="That page does not exist. Head back to the Helix AFK homepage or read the documentation."
+  noindex
+>
+  <Nav />
+
+  <main id="main" class="bg-rose">
+    <Container class="flex min-h-[60vh] flex-col items-start justify-center py-20 md:py-28">
+      <Eyebrow>Error 404</Eyebrow>
+      <h1 class="mt-5 text-[clamp(2.5rem,6vw,4rem)]">This page took a break.</h1>
+      <p class="mt-5 max-w-lg text-lg text-body">
+        The link may be outdated, or the page has moved. Your sessions are unaffected.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="/" size="lg" arrow>
+          Back to home
+        </Button>
+        <Button href="/docs" variant="secondary" size="lg">
+          Read the docs
+        </Button>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+</BaseLayout>
