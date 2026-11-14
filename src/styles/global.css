@@ -26,6 +26,59 @@
   --shadow-soft: var(--shadow-soft);
 }
 
+/*
+ * Page transitions
+ * ----------------
+ * Cross-document view transitions. Browsers that support them fade from one
+ * page to the next; every other browser navigates exactly as before. Plain CSS,
+ * so the strict CSP stays intact and nothing extra is downloaded.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+/* The header is the same on every page, so it holds still while pages swap. */
+header[data-site-nav] {
+  view-transition-name: site-nav;
+}
+
+::view-transition-group(site-nav) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: 160ms cubic-bezier(0.4, 0, 1, 1) both page-out;
+}
+
+::view-transition-new(root) {
+  animation: 280ms cubic-bezier(0, 0, 0.2, 1) both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
