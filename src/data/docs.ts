@@ -9,8 +9,7 @@ export type DocsTopic = {
 
 /**
  * The documentation index and sidebar share one source of truth.
- * Only the "Getting started" article exists today; the remaining topics
- * fall back to the documentation index until their articles are written.
+ * Every topic opens a docs article; "Welcome to Helix AFK" is the /docs index.
  */
 export const docsTopics: DocsTopic[] = [
   {
@@ -35,7 +34,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Link, re-authenticate, and remove Minecraft accounts.",
     articles: 6,
     icon: "user",
-    href: "/docs",
+    href: "/docs/accounts",
   },
   {
     group: "Your setup",
@@ -43,7 +42,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Start, stop, and keep accounts online without your PC.",
     articles: 3,
     icon: "refresh",
-    href: "/docs",
+    href: "/docs/running-bots",
   },
   {
     group: "Your setup",
@@ -51,7 +50,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Default IPs, additional proxies, and custom setups.",
     articles: 5,
     icon: "shield",
-    href: "/docs",
+    href: "/docs/proxies",
   },
   {
     group: "Automation",
@@ -59,7 +58,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Triggers, actions, slots, and building your own routines.",
     articles: 8,
     icon: "sun",
-    href: "/docs",
+    href: "/docs/macros",
   },
   {
     group: "Automation",
@@ -67,7 +66,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Chat, console, and inventory controls from the dashboard.",
     articles: 4,
     icon: "terminal",
-    href: "/docs",
+    href: "/docs/remote-management",
   },
   {
     group: "Account & plans",
@@ -75,7 +74,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Prices, included limits, and what each plan adds.",
     articles: 6,
     icon: "layers",
-    href: "/docs",
+    href: "/docs/plans-and-billing",
   },
   {
     group: "Account & plans",
@@ -83,7 +82,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Account, macro, and proxy limits at a glance.",
     articles: 4,
     icon: "grid",
-    href: "/docs",
+    href: "/docs/plans-and-limits",
   },
   {
     group: "Account & plans",
@@ -91,7 +90,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Microsoft authentication and what we store.",
     articles: 3,
     icon: "check",
-    href: "/docs",
+    href: "/docs/security-and-privacy",
   },
   {
     group: "Help",
@@ -99,7 +98,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Re-authentication, disconnects, and connection issues.",
     articles: 5,
     icon: "console",
-    href: "/docs",
+    href: "/docs/troubleshooting",
   },
   {
     group: "Help",
@@ -107,7 +106,7 @@ export const docsTopics: DocsTopic[] = [
     description: "Short answers to the questions we hear most.",
     articles: 8,
     icon: "chat",
-    href: "/docs",
+    href: "/docs/faq",
   },
 ];
 

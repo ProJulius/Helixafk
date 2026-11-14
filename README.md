@@ -11,7 +11,7 @@ preview (`noindex`) until the real sections land in milestone 1.
 - Tailwind CSS 4 through the Vite plugin
 - MDX for documentation and legal pages
 - Self-hosted DM Serif Display, DM Sans and Cascadia Code (Fontsource, no third-party requests)
-- Deployed on Vercel as static output
+- Deployed on Cloudflare Pages as static output
 
 ## Local development
 
@@ -66,8 +66,10 @@ Contrast is checked against the cream canvas (`#FFF9F6`), not assumed:
 
 ## Security baseline
 
-- Strict transport, nosniff, referrer, permissions, COOP and CORP headers in `vercel.json`.
-- A CSP ships in **report-only** mode first; it moves to enforcement once every page is verified.
+- Strict transport, nosniff, referrer, permissions, COOP and CORP headers ship in `public/_headers`
+  and are applied by Cloudflare Pages on every response.
+- The CSP is enforced: scripts and fonts are first-party only, and inline styles stay allowed because
+  Astro emits them for the design tokens.
 - No third-party scripts, fonts or analytics requests.
 - CI runs formatting, typecheck, build, `pnpm audit --prod --audit-level high`, a verified secret
   scan and dependency review on pull requests.
@@ -76,8 +78,19 @@ Contrast is checked against the cream canvas (`#FFF9F6`), not assumed:
 
 ## Deployment
 
-Vercel builds `pnpm build` and serves `dist/`. Set `SITE_URL` to the production origin in the
-project environment so canonical URLs, Open Graph tags and the sitemap point at the right host.
+Cloudflare Pages builds `pnpm build` and serves `dist/`.
+
+| Setting           | Value                               |
+| ----------------- | ----------------------------------- |
+| Framework preset  | Astro                               |
+| Build command     | `pnpm build`                        |
+| Build output      | `dist`                              |
+| Node version      | `24` (`NODE_VERSION=24`, see .nvmrc) |
+| Production branch | `main`                              |
+
+Security and cache headers live in `public/_headers`, which Astro copies into `dist/_headers` at build
+time, so the same rules apply to every route. Set `SITE_URL` to `https://helixafk.com` in the Pages
+environment so canonical URLs, Open Graph tags and the sitemap point at the right host.
 
 ## Roadmap
 
@@ -86,7 +99,7 @@ project environment so canonical URLs, Open Graph tags and the sitemap point at 
 | 0         | Foundation: tokens, shell, security headers, CI |
 | 1         | Homepage (desktop and mobile)                   |
 | 2         | Features, pricing, FAQ                          |
-| 3         | Documentation home, 12 articles, search         |
+| 3         | Documentation home and one article per topic     |
 | 4         | Legal documents and contact form                |
 | 5         | Security hardening and CSP enforcement          |
 | 6         | QA, performance, accessibility and launch       |
