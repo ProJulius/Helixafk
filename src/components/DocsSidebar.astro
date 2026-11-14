@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import { docsGroups } from "../data/docs";
+
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+---
+
+<aside class="hidden lg:block lg:w-[260px] lg:shrink-0">
+  <div class="rounded-[22px] border border-border bg-cream px-[22px] pt-[27px] pb-[52px]">
+    <div class="relative">
+      <Icon
+        name="search"
+        class="pointer-events-none absolute top-1/2 left-[15px] h-[18px] w-[18px] -translate-y-1/2 text-muted"
+      />
+      <label class="sr-only" for="docs-search">Search docs</label>
+      <input
+        id="docs-search"
+        type="search"
+        data-docs-search
+        placeholder="Search docs"
+        autocomplete="off"
+        class="h-[44px] w-full rounded-[12px] border border-border bg-panel pr-3 pl-[43px] text-[14px] leading-[20px] text-ink placeholder:text-muted focus:border-berry focus:outline-none"
+      />
+    </div>
+
+    <nav class="mt-[28px]" aria-label="Documentation">
+      {
+        docsGroups.map((group, index) => (
+          <div class={index > 0 ? "mt-[31px]" : undefined}>
+            <p class="font-mono text-[10px] leading-[14px] text-muted uppercase">
+              {group.title}
+            </p>
+            <ul class="mt-[5px]">
+              {group.links.map((link) => (
+                <li class="-mx-[7px] flex h-[34px] items-center">
+                  <a
+                    href={link.href}
+                    aria-current={active === link.title ? "page" : undefined}
+                    class:list={[
+                      "flex h-[32px] w-full items-center rounded-[9px] px-[16px] text-[14px] leading-[20px] no-underline transition-colors duration-200",
+                      active === link.title
+                        ? "bg-panel font-medium text-berry"
+                        : "text-body hover:text-berry",
+                    ]}
+                  >
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+</aside>

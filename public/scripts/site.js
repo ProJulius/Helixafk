@@ -3,6 +3,23 @@
  * Loaded as a plain external script so the CSP can stay strict (`script-src 'self'`).
  */
 (function () {
+  var input = document.querySelector("[data-docs-search]");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-doc-card]"));
+  if (!input || !cards.length) return;
+
+  cards.forEach(function (card) {
+    card.setAttribute("data-doc-text", (card.textContent || "").toLowerCase());
+  });
+
+  input.addEventListener("input", function () {
+    var query = input.value.trim().toLowerCase();
+    cards.forEach(function (card) {
+      card.hidden = query !== "" && card.getAttribute("data-doc-text").indexOf(query) === -1;
+    });
+  });
+})();
+
+(function () {
   var header = document.querySelector("[data-site-nav]");
   if (!header) return;
 

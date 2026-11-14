@@ -22,22 +22,26 @@ const {
 
 const summaryClass =
   variant === "home"
-    ? "min-h-[60px] py-4 text-[16px] lg:min-h-[62px]"
+    ? "min-h-[60px] py-4 text-[16px] lg:min-h-[58px] lg:pt-[22px] lg:pb-[14px] lg:text-[18px] lg:leading-[22px]"
     : variant === "page"
-      ? "min-h-[66px] py-4 text-[14px]"
+      ? "min-h-[66px] py-4 text-[16px]"
       : "min-h-[34px] py-0 text-[16px]";
 
 const answerClass =
   variant === "home"
-    ? "max-w-[600px] pb-5 text-[15px] leading-[24px] lg:text-[14px] lg:leading-[23px]"
+    ? "max-w-[600px] pb-5 text-[15px] leading-[24px] lg:max-w-[520px] lg:pb-[22px] lg:text-[14px] lg:leading-[18px]"
     : variant === "page"
-      ? "max-w-[560px] pb-4 text-[13px] leading-[22px]"
+      ? "max-w-[560px] pb-3 text-[14px] leading-[18px]"
       : "max-w-[560px] pb-2 text-[13px] leading-[20px]";
 ---
 
 <div
   class:list={[
-    single ? "grid grid-cols-1" : "grid grid-cols-1 md:grid-cols-2 md:gap-x-10",
+    single
+      ? "grid grid-cols-1"
+      : variant === "home"
+        ? "grid grid-cols-1 md:grid-cols-2 md:gap-x-10 lg:grid-cols-[repeat(2,600px)]"
+        : "grid grid-cols-1 md:grid-cols-2 md:gap-x-10",
     className,
   ]}
   data-faq

@@ -6,6 +6,9 @@ interface Props {
   linesMobile?: string[];
   lead?: string;
   leadMobile?: string;
+  eyebrowSize?: "sm" | "md";
+  h2Class?: string;
+  leadClass?: string;
   class?: string;
 }
 
@@ -16,6 +19,9 @@ const {
   linesMobile,
   lead,
   leadMobile,
+  eyebrowSize = "md",
+  h2Class = "",
+  leadClass = "lg:mt-7",
   class: className,
 } = Astro.props;
 
@@ -25,13 +31,21 @@ const mobileLead = leadMobile ?? lead;
 
 <div class:list={["max-w-2xl", className]}>
   <p
-    class="font-mono text-[10px] leading-[12px] font-normal tracking-[1.6px] text-berry uppercase lg:text-[10px] lg:leading-normal"
+    class:list={[
+      "font-mono text-[10px] leading-[12px] font-normal tracking-[1.6px] text-berry uppercase lg:leading-[16px] lg:font-semibold lg:tracking-normal",
+      eyebrowSize === "sm" ? "lg:text-[13px]" : "lg:text-[16px]",
+    ]}
   >
     <span class="lg:hidden">{eyebrowMobile ?? eyebrow}</span>
     <span class="hidden lg:inline">{eyebrow}</span>
   </p>
 
-  <h2 class="mt-[10px] text-[40px] leading-[1.14] tracking-[-0.01em] lg:mt-3 lg:text-[44px] lg:leading-[1.12]">
+  <h2
+    class:list={[
+      "mt-[10px] text-[38px] leading-[43px] tracking-normal lg:text-[44px] lg:leading-[1.12]",
+      h2Class || "lg:mt-[8px]",
+    ]}
+  >
     <span class="lg:hidden">
       {mobileLines.map((line, index) => (
         <>
@@ -57,8 +71,9 @@ const mobileLead = leadMobile ?? lead;
       )}
       <p
         class:list={[
-          "max-w-[610px] text-[17px] leading-[26px] text-body",
-          mobileLead ? "hidden lg:block lg:mt-7" : "mt-7 lg:mt-7",
+          "max-w-[500px] text-[17px] leading-[26px] text-body",
+          mobileLead ? "hidden lg:block" : "mt-7",
+          leadClass,
         ]}
       >
         {lead}

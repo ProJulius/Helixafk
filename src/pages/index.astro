@@ -113,20 +113,20 @@ const features = [
 
     <main id="main">
       <!-- Hero -->
-      <section class="pt-12 lg:pt-[74px]">
+      <section class="pt-[37px] lg:pt-[75px]">
         <Container>
           <div
             class="grid grid-cols-1 items-start min-[1400px]:grid-cols-[minmax(0,1fr)_591px] min-[1400px]:gap-3"
           >
             <div class="min-w-0">
               <p
-                class="inline-flex h-8 items-center rounded-full border border-border bg-panel px-6 font-mono text-[10px] leading-none text-berry uppercase"
+                class="inline-flex h-8 items-center rounded-full border border-border bg-panel px-6 font-mono text-[10px] leading-none text-berry uppercase lg:px-[30px]"
               >
                 AFK’ING, made smart – Helix
               </p>
 
               <h1
-                class="mt-6 text-[44px] leading-[52px] tracking-[-0.01em] min-[1400px]:text-[72px] min-[1400px]:leading-[86px] min-[1440px]:text-[76px] min-[1440px]:leading-[90px]"
+                class="mt-5 text-[52px] leading-[58px] tracking-normal min-[1400px]:mt-[29px] min-[1400px]:text-[72px] min-[1400px]:leading-[86px] min-[1440px]:text-[76px] min-[1440px]:leading-[90px]"
               >
                 <span class="block">
                   <span class="lg:hidden">Your Accounts</span>
@@ -141,11 +141,13 @@ const features = [
               </h1>
 
               <p
-                class="mt-7 max-w-[500px] text-[16px] leading-[26px] text-body lg:mt-[26px] lg:text-[20px] lg:leading-[26px]"
+                class="mt-[25px] max-w-[340px] text-[16px] leading-[26px] text-body lg:mt-[26px] lg:max-w-[500px] lg:text-[20px] lg:leading-[26px]"
               >
                 <span class="lg:hidden">
-                  Keep your Minecraft accounts online while you are offline — with macros, clear
-                  controls, and a dashboard that lets you configure anything you want.
+                  Keep your Minecraft accounts online<br />
+                  while you are offline — with macros,<br />
+                  clear controls, and a dashboard<br />
+                  that lets you configure anything you want.
                 </span>
                 <span class="hidden lg:inline">
                   Helix AFK keeps your Minecraft accounts online while you are offline — with macros,
@@ -153,7 +155,7 @@ const features = [
                 </span>
               </p>
 
-              <div class="mt-[61px] flex flex-col gap-3 lg:mt-[79px] lg:flex-row lg:gap-[21px]">
+              <div class="mt-[54px] flex flex-col gap-4 lg:mt-[79px] lg:flex-row lg:gap-[21px]">
                 <Button
                   href={dashboardUrl}
                   class="h-[52px] w-full rounded-[12px] text-[16px] lg:h-[54px] lg:w-[176px] lg:rounded-[14px] lg:px-[18px]! lg:text-[17px]"
@@ -169,7 +171,7 @@ const features = [
                 </Button>
               </div>
 
-              <ul class="mt-[19px] grid grid-cols-2 gap-y-[18px] lg:mt-10 lg:flex lg:gap-x-[46px]">
+              <ul class="mt-[26px] grid grid-cols-2 gap-y-[14px] lg:mt-10 lg:flex lg:gap-x-[46px]">
                 {[
                   ["grid", "Macro library"],
                   ["layers", "Live session view"],
@@ -183,7 +185,7 @@ const features = [
               </ul>
             </div>
 
-            <ProductPreview variant="session" class="mt-[58px] min-[1400px]:-mt-3" />
+            <ProductPreview variant="session" class="mt-[56px] min-[1400px]:-mt-3" />
           </div>
 
           <!-- Trust strip -->
@@ -197,7 +199,7 @@ const features = [
                     <Icon name={item.icon} class="h-5 w-5" />
                   </span>
                   <div>
-                    <p class="text-[17px] leading-snug font-bold text-ink">{item.title}</p>
+                    <p class="text-[17px] leading-[29px] font-bold text-ink">{item.title}</p>
                     <p class="mt-[3px] text-[14px] leading-snug text-body">{item.description}</p>
                   </div>
                 </li>
@@ -208,18 +210,21 @@ const features = [
       </section>
 
       <!-- Macros -->
-      <section class="pt-[125px] lg:pt-[114px]">
+      <section class="pt-[125px] lg:pt-[110px]">
         <Container>
           <SectionHeading
             eyebrow="Macros, made simple"
             eyebrowMobile="Macros, made simple"
+            eyebrowSize="sm"
+            h2Class="lg:mt-[10px]"
+            leadClass="lg:mt-[33px]"
             lines={["Do more than", "just stay online."]}
             linesMobile={["More than just", "staying online."]}
             lead="Build a routine once, reuse it whenever you need it, and keep the important parts easy to see."
             leadMobile="Build a routine once. Reuse it whenever you need it."
           />
 
-          <div class="mt-[39px] grid grid-cols-1 gap-[39px] lg:mt-[60px] lg:grid-cols-3 lg:gap-10">
+          <div class="mt-[39px] grid grid-cols-1 gap-[39px] lg:mt-[70px] lg:grid-cols-3 lg:gap-10">
             {macroCards.map((card) => (
               <MacroCard {...card} />
             ))}
@@ -228,28 +233,28 @@ const features = [
       </section>
 
       <!-- Split panel -->
-      <section class="pt-[93px] lg:pt-[100px]">
+      <section class="pt-[93px] lg:pt-[102px]">
         <Container>
           <div
-            class="rounded-[24px] bg-[#EFC3D3] px-6 pt-10 pb-6 lg:min-h-[648px] lg:px-[44px] lg:py-[60px]"
+            class="rounded-[24px] bg-[#EFC3D3] px-6 pt-10 pb-6 lg:min-h-[648px] lg:px-[44px] lg:pt-[50px] lg:pb-[59px]"
           >
             <div
-              class="grid grid-cols-1 gap-10 min-[1200px]:grid-cols-[minmax(0,1fr)_536px] min-[1200px]:items-center min-[1200px]:gap-[56px]"
+              class="grid grid-cols-1 gap-10 min-[1200px]:grid-cols-[minmax(0,1fr)_536px] min-[1200px]:items-start min-[1200px]:gap-[56px]"
             >
               <div>
                 <p
-                  class="font-mono text-[10px] leading-[12px] text-berry uppercase lg:text-[10px]"
+                  class="font-mono text-[10px] leading-[12px] text-berry uppercase lg:text-[16px] lg:leading-[16px] lg:font-semibold lg:tracking-normal"
                 >
                   <span class="lg:hidden">Built for you</span>
                   <span class="hidden lg:inline">Built for the way you play</span>
                 </p>
-                <h2 class="mt-4 text-[40px] leading-[1.2] lg:mt-[30px] lg:text-[48px] lg:leading-[58px]">
+                <h2 class="mt-4 text-[38px] leading-[1.2] tracking-normal lg:mt-[29px] lg:text-[48px] lg:leading-[58px]">
                   A smart kind
                   <br />
                   <em class="italic text-berry">of automation.</em>
                 </h2>
                 <p
-                  class="mt-6 max-w-[440px] text-[16px] leading-[26px] text-body lg:mt-[26px] lg:text-[18px] lg:leading-[29px]"
+                  class="mt-6 max-w-[440px] text-[16px] leading-[26px] text-body lg:mt-[28px] lg:max-w-[410px] lg:text-[18px] lg:leading-[29px]"
                 >
                   <span class="lg:hidden">
                     The Macros handle the repetitive parts. You keep a clear view of what runs.
@@ -259,10 +264,10 @@ const features = [
                   </span>
                 </p>
 
-                <ul class="mt-10 flex flex-col gap-6 lg:mt-[52px] lg:gap-[37px]">
+                <ul class="mt-10 flex flex-col gap-6 lg:mt-[57px] lg:gap-[36px]">
                   {benefits.map((benefit) => (
                     <li
-                      class="flex items-start gap-[34px] text-[16px] leading-[22px] font-normal text-ink"
+                      class="flex items-start gap-[34px] text-[16px] leading-[22px] font-normal text-ink lg:gap-[12px]"
                     >
                       <Icon
                         name={benefit.icon}
@@ -274,35 +279,35 @@ const features = [
                 </ul>
               </div>
 
-              <ProductPreview variant="placeholder" class="mt-2 min-[1200px]:mt-0" />
+              <ProductPreview variant="placeholder" class="mt-2 min-[1200px]:mt-[11px]" />
             </div>
           </div>
         </Container>
       </section>
 
       <!-- Steps -->
-      <section class="pt-16 lg:pt-[126px]">
+      <section class="pt-16 lg:pt-[130px]">
         <Container>
-          <h2 class="text-[40px] leading-[1.1] lg:text-[44px] lg:leading-[60px]">How it works</h2>
+          <h2 class="text-[40px] leading-[1.1] tracking-normal lg:text-[48px] lg:leading-[60px]">How it works</h2>
 
-          <ol class="mt-[15px] grid grid-cols-1 gap-[30px] lg:mt-[74px] lg:grid-cols-3 lg:gap-10">
+          <ol class="mt-[15px] grid grid-cols-1 gap-[30px] lg:mt-[60px] lg:grid-cols-3 lg:gap-10">
             {steps.map((step) => (
               <li>
-                <p class="font-mono text-[10px] leading-[12px] text-accent uppercase">
+                <p class="font-mono text-[10px] leading-[12px] text-accent uppercase lg:text-[11px]">
                   {step.number}
                 </p>
-                <h3 class="mt-2 text-[24px] leading-none font-bold lg:mt-[10px] lg:text-[22px]">
+                <h3 class="mt-2 text-[24px] leading-none font-bold lg:mt-[13px] lg:text-[22px] lg:font-sans">
                   {step.title}
                 </h3>
                 <p
-                  class="mt-2 max-w-[360px] text-[15px] leading-[22px] text-body lg:mt-3 lg:text-[15px] lg:leading-[26px]"
+                  class="mt-2 max-w-[360px] text-[15px] leading-[22px] text-body lg:mt-[12px] lg:max-w-[294px] lg:text-[15px] lg:leading-[25px]"
                 >
                   {step.description}
                 </p>
 
-                <div class="mt-4 rounded-[16px] border border-border bg-cream p-3.5 lg:mt-[23px]">
+                <div class="mt-4 rounded-[16px] border border-border bg-cream p-3.5 lg:mt-[24px]">
                   <div
-                    class="flex h-[114px] flex-col items-center justify-center gap-[10px] rounded-[8px] border border-dashed border-border bg-panel text-center lg:h-[194px] lg:gap-[12px]"
+                    class="flex h-[114px] flex-col items-center justify-center gap-[10px] rounded-[8px] border border-dashed border-border bg-panel text-center lg:h-[195px] lg:gap-[12px]"
                     aria-hidden="true"
                   >
                     <Icon name="image" class="h-[22px] w-[22px] text-muted" />
@@ -317,13 +322,17 @@ const features = [
       </section>
 
       <!-- Features band -->
-      <section class="mt-[26px] bg-panel pt-[72px] pb-[53px] lg:mt-[46px] lg:pt-[72px] lg:pb-[68px]">
+      <section class="mt-[26px] bg-panel pt-[72px] pb-[53px] lg:mt-[42px] lg:pt-[72px] lg:pb-[68px]">
         <Container>
           <div class="relative lg:flex lg:items-start lg:justify-between lg:gap-6">
-            <SectionHeading eyebrow="Everyday control" lines={["Useful features,", "nothing more."]} />
+            <SectionHeading
+              eyebrow="Everyday control"
+              h2Class="lg:mt-[7px]"
+              lines={["Useful features,", "nothing more."]}
+            />
             <a
               href="/features"
-              class="mt-[6px] hidden h-12 w-[220px] shrink-0 items-center justify-center rounded-[14px] border border-border bg-cream text-[14px] font-semibold text-ink no-underline transition-colors duration-200 hover:border-berry hover:text-berry lg:inline-flex"
+              class="mt-[6px] hidden h-12 w-[220px] shrink-0 items-center justify-center rounded-[14px] border border-border bg-cream text-[14px] font-semibold text-ink no-underline transition-colors duration-200 hover:border-berry hover:text-berry lg:mt-[25px] lg:inline-flex"
             >
               See all features
             </a>
@@ -335,21 +344,21 @@ const features = [
             </a>
           </div>
 
-          <div class="mt-[87px] grid grid-cols-1 gap-[46px] sm:grid-cols-2 sm:gap-5 lg:mt-[67px] lg:grid-cols-4 lg:gap-[33px]">
+          <div class="mt-[87px] grid grid-cols-1 gap-[46px] sm:grid-cols-2 sm:gap-5 lg:mt-[68px] lg:grid-cols-[repeat(4,289px)] lg:gap-[31px]">
             {features.map((feature) => (
               <article
-                class="min-h-[164px] rounded-[20px] border border-border bg-cream p-4 lg:h-[230px] lg:min-h-0 lg:p-7"
+                class="min-h-[164px] rounded-[20px] border border-border bg-cream p-4 lg:h-[232px] lg:min-h-0 lg:p-6"
               >
                 <span
-                  class="grid h-10 w-10 place-items-center rounded-[12px] border border-border bg-panel text-accent lg:h-11 lg:w-11"
+                  class="grid h-10 w-10 place-items-center rounded-[12px] border border-border bg-panel text-accent"
                 >
                   <Icon name={feature.icon} class="h-5 w-5" />
                 </span>
-                <h3 class="mt-[18px] text-[20px] leading-none font-bold lg:mt-[26px] lg:text-[18px]">
+                <h3 class="mt-[18px] text-[20px] leading-none font-bold lg:mt-[14px] lg:font-sans lg:text-[18px]">
                   {feature.title}
                 </h3>
                 <p
-                  class="mt-[10px] max-w-[240px] text-[14px] leading-[22px] text-body lg:mt-[15px] lg:text-[14px] lg:leading-[22px]"
+                  class="mt-[10px] max-w-[240px] text-[14px] leading-[22px] text-body lg:mt-[13px] lg:max-w-[205px] lg:text-[14px] lg:leading-[22px]"
                 >
                   {feature.description}
                 </p>
@@ -364,11 +373,12 @@ const features = [
         <Container>
           <SectionHeading
             eyebrow="Plans"
+            leadClass="lg:mt-[34px]"
             lines={["Pick your Package."]}
             lead="Four options. Fair Prices with many advantages."
           />
 
-          <div class="mt-[48px] grid grid-cols-1 gap-[49px] lg:mt-[79px] lg:grid-cols-4 lg:gap-[44px]">
+          <div class="mt-[48px] grid grid-cols-1 gap-[49px] lg:mt-[73px] lg:grid-cols-[repeat(4,287px)] lg:gap-[33px]">
             {plans.map((plan) => (
               <PlanCard plan={plan} />
             ))}
@@ -377,13 +387,13 @@ const features = [
       </section>
 
       <!-- FAQ -->
-      <section class="pt-[92px] lg:pt-[264px]">
+      <section class="pt-[92px] lg:pt-[261px]">
         <Container>
           <SectionHeading eyebrow="Questions" lines={["A little clarity."]} />
 
           <FaqList items={homeFaq} class="mt-[46px] lg:mt-[52px]" group="home-faq" />
 
-          <div class="mt-[26px] lg:mt-[44px]">
+          <div class="mt-[26px] lg:mt-[57px]">
             <Button href="/faq" variant="secondary" class="h-12 w-full text-[15px] lg:w-[190px]">
               See all questions
             </Button>
@@ -392,12 +402,12 @@ const features = [
       </section>
 
       <!-- CTA -->
-      <section class="pt-[57px] pb-[100px] lg:pt-[90px] lg:pb-0">
+      <section class="pt-[57px] pb-[100px] lg:pt-[121px] lg:pb-[2px]">
         <Container>
           <div
-            class="flex min-h-[262px] flex-col justify-center rounded-[24px] bg-[#EFC3D3] px-6 py-[30px] text-center lg:min-h-[318px] lg:py-0"
+            class="flex min-h-[262px] flex-col justify-center rounded-[24px] bg-[#EFC3D3] px-6 py-[30px] text-center lg:min-h-[318px] lg:justify-start lg:pt-[48px] lg:pb-0 lg:py-0"
           >
-            <h2 class="text-[40px] leading-[1.15] lg:text-[52px] lg:leading-[71px]">
+            <h2 class="text-[40px] leading-[1.15] tracking-normal lg:text-[52px] lg:leading-[71px]">
               <span class="lg:hidden">
                 Go offline.
                 <br />
@@ -407,10 +417,10 @@ const features = [
                 Go offline. <em class="italic text-berry">Helix stays.</em>
               </span>
             </h2>
-            <p class="mx-auto mt-[14px] hidden max-w-xl text-[18px] leading-[23px] text-body lg:block">
+            <p class="mx-auto mt-[14px] hidden max-w-xl text-[18px] leading-[23px] text-body lg:mt-[13px] lg:block">
               Your next session can be a little easier.
             </p>
-            <div class="mt-6 flex justify-center lg:mt-[18px]">
+            <div class="mt-6 flex justify-center lg:mt-[29px]">
               <Button
                 href={dashboardUrl}
                 class="h-[52px] w-full text-[16px] lg:w-[200px]"

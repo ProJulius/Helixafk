@@ -18,12 +18,12 @@ const links = [
 ];
 ---
 
-<header data-site-nav class="sticky top-0 z-50 pt-5 lg:pt-7">
+<header data-site-nav class="sticky top-0 z-50 pt-[27px] lg:pt-7">
   <Container>
     <div
       class="rounded-[16px] border border-border bg-cream/95 shadow-[0_10px_30px_-24px_rgb(42_23_32_/_0.45)] backdrop-blur-md"
     >
-      <div class="flex h-[var(--nav-h)] items-center gap-3 px-4 lg:px-8">
+      <div class="flex h-[var(--nav-h)] items-center gap-3 px-[22px]">
         <a href="/" class="flex shrink-0 items-center gap-[12px] no-underline" aria-label="Helix AFK home">
           <img
             src="/brand/helix-logo.png"
@@ -35,7 +35,7 @@ const links = [
           <span class="text-[16px] font-bold tracking-tight text-ink lg:text-[20px]">Helix AFK</span>
         </a>
 
-        <nav class="ml-auto hidden items-center gap-[45px] pr-[48px] lg:flex" aria-label="Main">
+        <nav class="ml-[242px] mr-auto hidden items-center gap-[45px] lg:flex" aria-label="Main">
           {links.map((link) => (
             <a
               href={link.href}
@@ -68,7 +68,7 @@ const links = [
 
           <a
             href={dashboardUrl}
-            class="inline-flex h-11 w-[96px] items-center justify-center rounded-[12px] bg-ink text-[14px] font-semibold text-cream no-underline transition-colors duration-200 hover:bg-berry lg:h-[52px] lg:w-[123px] lg:rounded-[14px] lg:text-[15px]"
+            class="inline-flex h-10 w-[96px] items-center justify-center rounded-[12px] bg-ink text-[14px] font-semibold text-cream no-underline transition-colors duration-200 hover:bg-berry lg:h-12 lg:w-[129px] lg:rounded-[14px] lg:text-[15px]"
           >
             Dashboard
           </a>

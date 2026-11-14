@@ -39,12 +39,16 @@ const columns = [
 
 <footer class="bg-cream">
   <Container>
-    <div class="border-t border-border/60 pt-7 pb-4 lg:pb-[85px]">
+    <div class="pt-7 pb-4 lg:pt-[55px] lg:pb-[59px]">
       <div
         class="grid grid-cols-2 gap-x-6 gap-y-[16px] lg:grid-cols-[470px_repeat(4,190px)] lg:gap-0"
       >
         <div class="col-span-2 mb-0 max-w-[18rem] lg:col-span-1 lg:mb-0">
-          <a href="/" class="flex items-center gap-3 no-underline" aria-label="Helix AFK home">
+          <a
+            href="/"
+            class="flex items-center gap-3 no-underline lg:-mt-3"
+            aria-label="Helix AFK home"
+          >
             <img
               src="/brand/helix-logo.png"
               alt=""
@@ -54,7 +58,7 @@ const columns = [
             />
             <span class="text-[19px] font-bold tracking-tight text-ink">Helix AFK</span>
           </a>
-          <p class="mt-[16px] text-[14px] leading-[22px] text-body lg:mt-[22px]">
+          <p class="mt-[16px] text-[14px] leading-[22px] text-body lg:mt-[19px] lg:leading-[28px]">
             The AFK client for smarter sessions.
             <br />
             Macros, controls, and a clear dashboard.
@@ -66,12 +70,12 @@ const columns = [
             <h2 class="text-[14px] leading-[22px] font-bold text-ink lg:text-[13px]">
               {column.title}
             </h2>
-            <ul class="mt-[10px] flex flex-col gap-[6px] lg:mt-[12px] lg:gap-[8px]">
+            <ul class="mt-[10px] flex flex-col gap-[6px] lg:mt-[7px] lg:gap-0">
               {column.links.map((link) => (
                 <li>
                   <a
                     href={link.href}
-                    class="text-[14px] leading-[20px] text-body no-underline transition-colors duration-200 hover:text-berry lg:leading-[22px]"
+                    class="text-[14px] leading-[20px] text-body no-underline transition-colors duration-200 hover:text-berry lg:leading-[30px]"
                   >
                     {link.label}
                   </a>
@@ -83,7 +87,7 @@ const columns = [
       </div>
 
       <div
-        class="mt-[24px] flex flex-col gap-2 border-t border-border/60 pt-6 text-[12px] leading-[18px] text-muted lg:mt-[96px] lg:flex-row lg:items-center lg:justify-between"
+        class="mt-[24px] flex flex-col gap-2 border-t border-border/60 pt-6 text-[12px] leading-[18px] text-muted lg:mt-[96px] lg:pt-[31px] lg:flex-row lg:items-center lg:justify-between"
       >
         <p>&copy; {year} Helix AFK</p>
         <p class="hidden lg:block">Made for smarter sessions.</p>

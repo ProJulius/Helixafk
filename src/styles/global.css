@@ -94,8 +94,12 @@
   }
 }
 
-/* Visually hidden but available to assistive technology. */
-.sr-only {
+/* Documentation cards filtered by the search field. */
+[data-doc-card][hidden] {
+  display: none;
+}
+
+/* Visually hidden but available to assistive technology. */.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
