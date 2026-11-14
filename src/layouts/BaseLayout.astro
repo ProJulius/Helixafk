@@ -19,7 +19,8 @@ interface Props {
 const { title, description, noindex = false, image = "/brand/og.png" } = Astro.props;
 
 const origin = Astro.site ?? Astro.url;
-const canonical = new URL(Astro.url.pathname, origin).href;
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonical = new URL(pathname, origin).href;
 const ogImage = new URL(image, origin).href;
 ---
 
