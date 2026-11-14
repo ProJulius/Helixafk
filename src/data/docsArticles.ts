@@ -478,7 +478,10 @@ export const docsArticles: DocArticle[] = [
             type: "bullets",
             items: [
               { lead: "Slots", text: "See what the account is carrying and where it sits." },
-              { lead: "Move items", text: "Shift items between the hotbar, inventory, and containers." },
+              {
+                lead: "Move items",
+                text: "Shift items between the hotbar, inventory, and containers.",
+              },
               { lead: "Drop", text: "Drop a single item or a stack." },
             ],
           },
@@ -529,7 +532,10 @@ export const docsArticles: DocArticle[] = [
             type: "bullets",
             items: [
               { lead: "Standard — 2.49€", text: "One account slot, one macro slot, no proxy." },
-              { lead: "Advanced — 5.49€", text: "Five account slots, five macro slots, one proxy." },
+              {
+                lead: "Advanced — 5.49€",
+                text: "Five account slots, five macro slots, one proxy.",
+              },
               {
                 lead: "Pro — 8.49€",
                 text: "Fifteen account slots, fifteen macro slots, unlimited proxies.",

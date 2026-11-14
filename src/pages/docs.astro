@@ -22,18 +22,15 @@ import { docsTopics } from "../data/docs";
 
           <div class="min-w-0 lg:flex-1 lg:pt-[31px]">
             <!-- Hero -->
-            <p
-              class="font-mono text-[11px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[14px] lg:leading-[16px] lg:font-semibold lg:tracking-normal"
-            >
+            <p class="font-mono text-[11px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[14px] lg:leading-[16px] lg:font-semibold lg:tracking-normal">
               Documentation
             </p>
             <h1 class="mt-6 text-[40px] leading-[1.05] tracking-normal lg:mt-[19px] lg:text-[52px] lg:leading-[56px]">
               Everything you need, documented.
             </h1>
             <p class="mt-5 text-[16px] leading-[27px] text-body lg:mt-[19px] lg:text-[18px] lg:leading-[29px]">
-              From your first account to macros, proxies, and billing — every topic is grouped<br
-                class="hidden lg:block"
-              />
+              From your first account to macros, proxies, and billing — every topic is grouped
+              <br class="hidden lg:block" />
               so you can find the answer easily.
             </p>
 
@@ -42,33 +39,31 @@ import { docsTopics } from "../data/docs";
               data-docs-grid
               class="mt-10 grid grid-cols-1 gap-x-[24px] gap-y-[18px] sm:grid-cols-2 lg:mt-[71px] lg:grid-cols-3"
             >
-              {
-                docsTopics.map((topic) => (
-                  <a
-                    href={topic.href}
-                    data-doc-card
-                    class="group flex min-h-[158px] flex-col rounded-[18px] border border-border bg-cream p-[19px] no-underline transition-colors duration-200 hover:border-berry/50 lg:h-[158px]"
-                  >
-                    <div class="flex items-center gap-[8px]">
-                      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] border border-border bg-panel">
-                        <Icon name={topic.icon} class="h-[18px] w-[18px] text-accent" />
-                      </span>
-                      <span class="whitespace-nowrap text-[17px] leading-[24px] font-bold text-ink">{topic.title}</span>
-                      <Icon name="arrow" class="ml-auto h-4 w-4 shrink-0 text-accent" />
-                    </div>
-                    <p class="mt-[14px] text-[13px] leading-[20px] text-body">{topic.description}</p>
-                    <p class="mt-[8px] font-mono text-[10px] leading-[16px] tracking-[0.5px] text-muted uppercase">
-                      {topic.articles} article{topic.articles === 1 ? "" : "s"}
-                    </p>
-                  </a>
-                ))
-              }
+              {docsTopics.map((topic) => (
+                <a
+                  href={topic.href}
+                  data-doc-card
+                  class="group flex min-h-[158px] flex-col rounded-[18px] border border-border bg-cream p-[19px] no-underline transition-colors duration-200 hover:border-berry/50 lg:h-[158px]"
+                >
+                  <div class="flex items-center gap-[8px]">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] border border-border bg-panel">
+                      <Icon name={topic.icon} class="h-[18px] w-[18px] text-accent" />
+                    </span>
+                    <span class="whitespace-nowrap text-[17px] leading-[24px] font-bold text-ink">
+                      {topic.title}
+                    </span>
+                    <Icon name="arrow" class="ml-auto h-4 w-4 shrink-0 text-accent" />
+                  </div>
+                  <p class="mt-[14px] text-[13px] leading-[20px] text-body">{topic.description}</p>
+                  <p class="mt-[8px] font-mono text-[10px] leading-[16px] tracking-[0.5px] text-muted uppercase">
+                    {topic.articles} article{topic.articles === 1 ? "" : "s"}
+                  </p>
+                </a>
+              ))}
             </div>
 
             <!-- CTA -->
-            <div
-              class="mt-8 flex flex-col gap-6 rounded-[22px] border border-border bg-panel px-6 py-8 lg:mt-[44px] lg:h-[152px] lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:pt-[21px] lg:pr-[40px] lg:pb-0 lg:pl-[30px]"
-            >
+            <div class="mt-8 flex flex-col gap-6 rounded-[22px] border border-border bg-panel px-6 py-8 lg:mt-[44px] lg:h-[152px] lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:pt-[21px] lg:pr-[40px] lg:pb-0 lg:pl-[30px]">
               <div>
                 <h2 class="font-serif text-[30px] leading-[36px] text-ink">New here?</h2>
                 <p class="mt-[11px] text-[16px] leading-[24px] text-body">

@@ -10,7 +10,10 @@ export const compareRows: CompareRow[] = [
   { label: "Billing period", values: ["Monthly", "Monthly", "Monthly", "Monthly"] },
   { label: "Account Slots", values: ["1", "5", "15", "50"] },
   { label: "Macro Slots", values: ["1", "5", "15", "Unlimited"] },
-  { label: "Supported Servers", values: ["Every server", "Every server", "Every server", "Every server"] },
+  {
+    label: "Supported Servers",
+    values: ["Every server", "Every server", "Every server", "Every server"],
+  },
   {
     label: "Support level",
     values: ["Standard", "Standard", "Priority Support", "Priority Support"],

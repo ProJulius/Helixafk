@@ -71,8 +71,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "Where can I see my limits?",
-        answer:
-          "The dashboard shows the accounts, macro slots, and proxies included in your plan.",
+        answer: "The dashboard shows the accounts, macro slots, and proxies included in your plan.",
       },
     ],
   },
@@ -102,4 +101,9 @@ export const faqGroups: FaqGroup[] = [
   },
 ];
 
-export const faqFilters = ["Getting started", "Macros & sessions", "Accounts & billing", "Troubleshooting"];
+export const faqFilters = [
+  "Getting started",
+  "Macros & sessions",
+  "Accounts & billing",
+  "Troubleshooting",
+];

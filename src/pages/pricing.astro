@@ -23,18 +23,15 @@ const dashboardUrl = "https://helixafk.com";
       <!-- Hero -->
       <section class="pt-12 lg:pt-[60px]">
         <Container>
-          <p
-            class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]"
-          >
+          <p class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]">
             Pricing
           </p>
-          <h1
-            class="mt-6 text-[46px] leading-[1.05] tracking-normal lg:mt-[22px] lg:text-[58px] lg:leading-[56px]"
-          >
+          <h1 class="mt-6 text-[46px] leading-[1.05] tracking-normal lg:mt-[22px] lg:text-[58px] lg:leading-[56px]">
             Pick your package.
           </h1>
           <p class="mt-6 text-[16px] leading-[26px] text-body lg:mt-[18px] lg:text-[16px] lg:leading-[30px]">
-            Four options. Fair Prices with many advantages.<br class="hidden lg:block" />
+            Four options. Fair Prices with many advantages.
+            <br class="hidden lg:block" />
             Compare the Bundles to choose what fits you best!
           </p>
         </Container>
@@ -43,10 +40,10 @@ const dashboardUrl = "https://helixafk.com";
       <!-- Plans -->
       <section class="pt-[48px] lg:pt-[84px]">
         <Container>
-          <div
-            class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 lg:gap-[33px] xl:grid-cols-4 xl:max-w-[1247px]"
-          >
-            {plans.map((plan) => <PlanCard plan={plan} tall href={dashboardUrl} />)}
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 lg:gap-[33px] xl:grid-cols-4 xl:max-w-[1247px]">
+            {plans.map((plan) => (
+              <PlanCard plan={plan} tall href={dashboardUrl} />
+            ))}
           </div>
         </Container>
       </section>
@@ -54,9 +51,7 @@ const dashboardUrl = "https://helixafk.com";
       <!-- Compare -->
       <section class="pt-[72px] lg:pt-[117px]">
         <Container>
-          <p
-            class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]"
-          >
+          <p class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]">
             Compare
           </p>
           <h2 class="mt-4 text-[40px] leading-[1.1] lg:mt-[24px] lg:text-[41px] lg:leading-[46px]">
@@ -65,9 +60,7 @@ const dashboardUrl = "https://helixafk.com";
 
           <div class="mt-10 overflow-x-auto rounded-[22px] bg-cream pb-2 lg:mt-[66px]">
             <div class="min-w-[860px] px-6 lg:min-w-0 lg:px-6">
-              <div
-                class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-[18px] lg:h-[62px] lg:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-[10px] lg:pb-0"
-              >
+              <div class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-[18px] lg:h-[62px] lg:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-[10px] lg:pb-0">
                 <span class="font-serif text-[20px] text-muted">Plan details</span>
                 <span class="text-[14px] font-bold text-ink">Standard</span>
                 <span class="text-[14px] font-bold text-ink">Advanced</span>
@@ -76,9 +69,7 @@ const dashboardUrl = "https://helixafk.com";
               </div>
 
               {compareRows.map((row) => (
-                <div
-                  class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-4 last:border-b-0 lg:h-14 lg:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-2 lg:pb-0"
-                >
+                <div class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-4 last:border-b-0 lg:h-14 lg:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-2 lg:pb-0">
                   <span class="text-[14px] font-semibold text-ink">{row.label}</span>
                   {row.values.map((value) => (
                     <span class="text-[14px] text-muted">{value}</span>
@@ -93,12 +84,8 @@ const dashboardUrl = "https://helixafk.com";
       <!-- Pricing questions -->
       <section class="pt-[72px] lg:pt-[120px]">
         <Container>
-          <div
-            class="rounded-[22px] border border-border/60 bg-panel pt-8 pr-6 pb-6 pl-6 lg:border-border/60 lg:pt-[31px] lg:pr-[59px] lg:pb-[35px] lg:pl-10"
-          >
-            <p
-              class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]"
-            >
+          <div class="rounded-[22px] border border-border/60 bg-panel pt-8 pr-6 pb-6 pl-6 lg:border-border/60 lg:pt-[31px] lg:pr-[59px] lg:pb-[35px] lg:pl-10">
+            <p class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]">
               Pricing questions
             </p>
             <h2 class="mt-3 text-[32px] leading-[1.1] lg:mt-[30px] lg:text-[38px] lg:leading-[48px]">
@@ -120,9 +107,7 @@ const dashboardUrl = "https://helixafk.com";
       <!-- CTA -->
       <section class="pt-[72px] pb-16 lg:pt-[104px] lg:pb-[95px]">
         <Container>
-          <div
-            class="flex min-h-[280px] flex-col items-center justify-center rounded-[24px] bg-rose-deep px-6 py-10 text-center lg:min-h-[240px] lg:justify-start lg:px-6 lg:pt-[53px] lg:pb-[31px]"
-          >
+          <div class="flex min-h-[280px] flex-col items-center justify-center rounded-[24px] bg-rose-deep px-6 py-10 text-center lg:min-h-[240px] lg:justify-start lg:px-6 lg:pt-[53px] lg:pb-[31px]">
             <h2 class="text-[40px] leading-[1.15] lg:text-[43px] lg:leading-[50px]">
               Not sure which plan fits?
             </h2>
@@ -130,7 +115,10 @@ const dashboardUrl = "https://helixafk.com";
               Start with the best match. You can always change it later.
             </p>
             <div class="mt-6 flex justify-center lg:mt-[19px]">
-              <Button href={dashboardUrl} class="h-12 w-full text-[15px] lg:w-[200px] lg:text-[14px]">
+              <Button
+                href={dashboardUrl}
+                class="h-12 w-full text-[15px] lg:w-[200px] lg:text-[14px]"
+              >
                 Open Dashboard
               </Button>
             </div>

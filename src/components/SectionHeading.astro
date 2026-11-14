@@ -67,7 +67,9 @@ const mobileLead = leadMobile ?? lead;
   {lead && (
     <>
       {mobileLead && (
-        <p class="mt-7 max-w-[500px] text-[16px] leading-[26px] text-body lg:hidden">{mobileLead}</p>
+        <p class="mt-7 max-w-[500px] text-[16px] leading-[26px] text-body lg:hidden">
+          {mobileLead}
+        </p>
       )}
       <p
         class:list={[

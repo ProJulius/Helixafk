@@ -99,7 +99,8 @@
   display: none;
 }
 
-/* Visually hidden but available to assistive technology. */.sr-only {
+/* Visually hidden but available to assistive technology. */
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;

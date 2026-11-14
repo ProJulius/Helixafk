@@ -32,10 +32,17 @@ const stepTextClass = "text-[17px] leading-[33px]";
           <DocsSidebar active="Getting started" />
 
           <article class="min-w-0 lg:w-[950px] lg:shrink-0 lg:pt-[27px]">
-            <nav aria-label="Breadcrumb" class="text-[14px] leading-[22px] text-muted lg:text-[16px] lg:leading-[24px]">
-              <a href="/docs" class="text-muted no-underline hover:text-berry">Docs</a>
+            <nav
+              aria-label="Breadcrumb"
+              class="text-[14px] leading-[22px] text-muted lg:text-[16px] lg:leading-[24px]"
+            >
+              <a href="/docs" class="text-muted no-underline hover:text-berry">
+                Docs
+              </a>
               <span aria-hidden="true"> / </span>
-              <a href="/docs" class="text-muted no-underline hover:text-berry">Start here</a>
+              <a href="/docs" class="text-muted no-underline hover:text-berry">
+                Start here
+              </a>
               <span aria-hidden="true"> / </span>
               <span class="text-muted">Getting started</span>
             </nav>
@@ -51,22 +58,18 @@ const stepTextClass = "text-[17px] leading-[33px]";
             </p>
 
             <!-- On this page -->
-            <div
-              class="mt-8 rounded-[18px] border border-border bg-cream px-[22px] pt-[22px] pb-[16px] lg:mt-[40px] lg:px-[29px] lg:pt-[26px] lg:pb-[13px]"
-            >
+            <div class="mt-8 rounded-[18px] border border-border bg-cream px-[22px] pt-[22px] pb-[16px] lg:mt-[40px] lg:px-[29px] lg:pt-[26px] lg:pb-[13px]">
               <p class="font-mono text-[10px] leading-[16px] tracking-[1.2px] text-muted uppercase">
                 On this page
               </p>
               <ol class="mt-[18px] text-[14px] leading-[26px] text-body lg:mt-[17px]">
-                {
-                  sections.map((section, index) => (
-                    <li>
-                      <a href={`#${section.id}`} class="no-underline hover:text-berry">
-                        {index + 1}. {section.title}
-                      </a>
-                    </li>
-                  ))
-                }
+                {sections.map((section, index) => (
+                  <li>
+                    <a href={`#${section.id}`} class="no-underline hover:text-berry">
+                      {index + 1}. {section.title}
+                    </a>
+                  </li>
+                ))}
               </ol>
             </div>
 
@@ -76,16 +79,16 @@ const stepTextClass = "text-[17px] leading-[33px]";
                 Creating your Helix AFK account
               </h2>
               <p class={bodyClass}>
-                To get started, create your Helix AFK account and access the dashboard.<br
-                  class="hidden lg:block"
-                />
-                Once inside, you can connect your Minecraft accounts, configure your server information,<br
-                  class="hidden lg:block"
-                />
+                To get started, create your Helix AFK account and access the dashboard.
+                <br class="hidden lg:block" />
+                Once inside, you can connect your Minecraft accounts, configure your server
+                information,
+                <br class="hidden lg:block" />
                 and start your first bot.
               </p>
               <p class={`mt-[12px] max-w-[820px] text-[17px] leading-[29px] text-body`}>
-                Your subscription determines how many Minecraft accounts and macro slots are available.
+                Your subscription determines how many Minecraft accounts and macro slots are
+                available.
               </p>
 
               <h2 id="adding-your-first-minecraft-account" class={`${h2Class} mt-9 lg:mt-[36px]`}>
@@ -96,23 +99,35 @@ const stepTextClass = "text-[17px] leading-[33px]";
               </p>
               <ol class="mt-[15px] max-w-[820px]">
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">01</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    01
+                  </span>
                   <span class={stepTextClass}>Open the Accounts section in your dashboard.</span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">02</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    02
+                  </span>
                   <span class={stepTextClass}>Select the option to add an account.</span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">03</span>
-                  <span class={stepTextClass}>Follow the authentication link provided by Helix AFK.</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    03
+                  </span>
+                  <span class={stepTextClass}>
+                    Follow the authentication link provided by Helix AFK.
+                  </span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">04</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    04
+                  </span>
                   <span class={stepTextClass}>Complete the Microsoft authentication process.</span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">05</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    05
+                  </span>
                   <span class={stepTextClass}>Return to your dashboard.</span>
                 </li>
               </ol>
@@ -122,14 +137,11 @@ const stepTextClass = "text-[17px] leading-[33px]";
               </p>
 
               <!-- Callout -->
-              <div
-                class="mt-8 rounded-[16px] border border-l-[5px] border-border border-l-accent bg-panel pr-6 pl-[22px] pt-[19px] pb-[22px] lg:mt-[39px]"
-              >
+              <div class="mt-8 rounded-[16px] border border-l-[5px] border-border border-l-accent bg-panel pr-6 pl-[22px] pt-[19px] pb-[22px] lg:mt-[39px]">
                 <p class="text-[13px] leading-[18px] font-semibold text-berry">Important</p>
                 <p class="mt-[7px] text-[15px] leading-[24px] text-body">
-                  Microsoft authentication is used for official Minecraft accounts. Cracked account<br
-                    class="hidden lg:block"
-                  />
+                  Microsoft authentication is used for official Minecraft accounts. Cracked account
+                  <br class="hidden lg:block" />
                   support is planned for a future release and is not currently available.
                 </p>
               </div>
@@ -138,19 +150,26 @@ const stepTextClass = "text-[17px] leading-[33px]";
                 Configuring your Minecraft server
               </h2>
               <p class={bodyClass}>
-                After connecting your account, you need to specify which Minecraft server it should join.
+                After connecting your account, you need to specify which Minecraft server it should
+                join.
               </p>
               <p class="mt-4 max-w-[820px] text-[17px] leading-[29px] text-body lg:mt-[16px]">
                 You only need to provide:
               </p>
               <ul class="mt-[18px] max-w-[820px]">
                 <li class="grid grid-cols-[21px_1fr] text-[17px] leading-[29px] text-body">
-                  <span aria-hidden="true" class="text-accent">•</span>
-                  <span><span class="mr-[11px] font-semibold text-ink">Server IP:</span> The IP address or hostname of your Minecraft server.</span>
+                  <span aria-hidden="true" class="text-accent">
+                    •
+                  </span>
+                  <span>
+                    <span class="mr-[11px] font-semibold text-ink">Server IP:</span> The IP address
+                    or hostname of your Minecraft server.
+                  </span>
                 </li>
               </ul>
               <p class={`mt-[9px] max-w-[820px] text-[17px] leading-[29px] text-body`}>
-                The default Minecraft port is used automatically, so you do not need to enter a custom port.
+                The default Minecraft port is used automatically, so you do not need to enter a
+                custom port.
               </p>
               <p class={`mt-[14px] max-w-[820px] text-[17px] leading-[29px] text-body`}>
                 Double-check the server address before starting your account.
@@ -160,31 +179,40 @@ const stepTextClass = "text-[17px] leading-[33px]";
                 Starting your first bot
               </h2>
               <p class={bodyClass}>
-                Once your account has been connected and your server information has been entered, you are<br
-                  class="hidden lg:block"
-                />
+                Once your account has been connected and your server information has been entered,
+                you are
+                <br class="hidden lg:block" />
                 ready to start.
               </p>
               <ol class="mt-[16px] max-w-[820px]">
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">01</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    01
+                  </span>
                   <span class={stepTextClass}>Open the account you want to use.</span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">02</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    02
+                  </span>
                   <span class={stepTextClass}>Check that the server IP is correct.</span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">03</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    03
+                  </span>
                   <span class={stepTextClass}>Start the account.</span>
                 </li>
                 <li class={stepClass}>
-                  <span class={stepNumClass} aria-hidden="true">04</span>
+                  <span class={stepNumClass} aria-hidden="true">
+                    04
+                  </span>
                   <span class={stepTextClass}>Allow the bot to establish its connection.</span>
                 </li>
               </ol>
               <p class={`mt-[13px] max-w-[820px] text-[17px] leading-[29px] text-body`}>
-                Once connected, your Minecraft account will run independently on Helix AFK’s infrastructure.
+                Once connected, your Minecraft account will run independently on Helix AFK’s
+                infrastructure.
               </p>
               <p class={`mt-[13px] max-w-[820px] text-[17px] leading-[29px] text-body`}>
                 You can close your browser or turn off your computer without stopping the bot.
@@ -192,9 +220,7 @@ const stepTextClass = "text-[17px] leading-[33px]";
             </div>
 
             <!-- Prev / next -->
-            <div
-              class="mt-10 flex items-center justify-between gap-6 border-t border-border/70 pt-6 text-[15px] lg:mt-[58px] lg:pt-[39px] lg:text-[16px]"
-            >
+            <div class="mt-10 flex items-center justify-between gap-6 border-t border-border/70 pt-6 text-[15px] lg:mt-[58px] lg:pt-[39px] lg:text-[16px]">
               <a href="/docs" class="text-body no-underline hover:text-berry">
                 <span aria-hidden="true">←</span> Previous: Welcome to Helix AFK
               </a>

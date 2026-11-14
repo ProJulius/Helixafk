@@ -1,6 +1,4 @@
 # Helix AFK
-# TODO: replace the placeholder domain with the production origin before launch.
-# The sitemap is added in milestone 1 together with the real homepage.
 
 User-agent: *
 Allow: /

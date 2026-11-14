@@ -16,7 +16,9 @@ const { active } = Astro.props;
         name="search"
         class="pointer-events-none absolute top-1/2 left-[15px] h-[18px] w-[18px] -translate-y-1/2 text-muted"
       />
-      <label class="sr-only" for="docs-search">Search docs</label>
+      <label class="sr-only" for="docs-search">
+        Search docs
+      </label>
       <input
         id="docs-search"
         type="search"
@@ -28,33 +30,29 @@ const { active } = Astro.props;
     </div>
 
     <nav class="mt-[28px]" aria-label="Documentation">
-      {
-        docsGroups.map((group, index) => (
-          <div class={index > 0 ? "mt-[31px]" : undefined}>
-            <p class="font-mono text-[10px] leading-[14px] text-muted uppercase">
-              {group.title}
-            </p>
-            <ul class="mt-[5px]">
-              {group.links.map((link) => (
-                <li class="-mx-[7px] flex h-[34px] items-center">
-                  <a
-                    href={link.href}
-                    aria-current={active === link.title ? "page" : undefined}
-                    class:list={[
-                      "flex h-[32px] w-full items-center rounded-[9px] px-[16px] text-[14px] leading-[20px] no-underline transition-colors duration-200",
-                      active === link.title
-                        ? "bg-panel font-medium text-berry"
-                        : "text-body hover:text-berry",
-                    ]}
-                  >
-                    {link.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      {docsGroups.map((group, index) => (
+        <div class={index > 0 ? "mt-[31px]" : undefined}>
+          <p class="font-mono text-[10px] leading-[14px] text-muted uppercase">{group.title}</p>
+          <ul class="mt-[5px]">
+            {group.links.map((link) => (
+              <li class="-mx-[7px] flex h-[34px] items-center">
+                <a
+                  href={link.href}
+                  aria-current={active === link.title ? "page" : undefined}
+                  class:list={[
+                    "flex h-[32px] w-full items-center rounded-[9px] px-[16px] text-[14px] leading-[20px] no-underline transition-colors duration-200",
+                    active === link.title
+                      ? "bg-panel font-medium text-berry"
+                      : "text-body hover:text-berry",
+                  ]}
+                >
+                  {link.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   </div>
 </aside>

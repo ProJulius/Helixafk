@@ -80,13 +80,13 @@ Contrast is checked against the cream canvas (`#FFF9F6`), not assumed:
 
 Cloudflare Pages builds `pnpm build` and serves `dist/`.
 
-| Setting           | Value                               |
-| ----------------- | ----------------------------------- |
-| Framework preset  | Astro                               |
-| Build command     | `pnpm build`                        |
-| Build output      | `dist`                              |
+| Setting           | Value                                |
+| ----------------- | ------------------------------------ |
+| Framework preset  | Astro                                |
+| Build command     | `pnpm build`                         |
+| Build output      | `dist`                               |
 | Node version      | `24` (`NODE_VERSION=24`, see .nvmrc) |
-| Production branch | `main`                              |
+| Production branch | `main`                               |
 
 Security and cache headers live in `public/_headers`, which Astro copies into `dist/_headers` at build
 time, so the same rules apply to every route. Set `SITE_URL` to `https://helixafk.com` in the Pages
@@ -99,7 +99,7 @@ environment so canonical URLs, Open Graph tags and the sitemap point at the righ
 | 0         | Foundation: tokens, shell, security headers, CI |
 | 1         | Homepage (desktop and mobile)                   |
 | 2         | Features, pricing, FAQ                          |
-| 3         | Documentation home and one article per topic     |
+| 3         | Documentation home and one article per topic    |
 | 4         | Legal documents and contact form                |
 | 5         | Security hardening and CSP enforcement          |
 | 6         | QA, performance, accessibility and launch       |
