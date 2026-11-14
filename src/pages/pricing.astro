@@ -48,33 +48,35 @@ import { dashboardUrl } from "../data/site";
       </section>
 
       <!-- Compare -->
-      <section id="compare" class="scroll-mt-[124px] pt-[72px] lg:pt-[117px]">
+      <section class="pt-[72px] lg:pt-[117px]">
         <Container>
-          <p class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]">
-            Compare
-          </p>
-          <h2 class="mt-4 text-[40px] leading-[1.1] lg:mt-[24px] lg:text-[41px] lg:leading-[46px]">
-            The details, compared to each other.
-          </h2>
+          <div id="compare" class="scroll-mt-[143px]">
+            <p class="font-mono text-[10px] leading-[18px] tracking-[1.6px] text-berry uppercase lg:text-[12px]">
+              Compare
+            </p>
+            <h2 class="mt-4 text-[40px] leading-[1.1] lg:mt-[24px] lg:text-[41px] lg:leading-[46px]">
+              The details, compared to each other.
+            </h2>
 
-          <div class="mt-10 overflow-x-auto rounded-[22px] bg-cream pb-2 lg:mt-[66px]">
-            <div class="min-w-[860px] px-6 lg:min-w-0 lg:px-6">
-              <div class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-[18px] lg:h-[62px] lg:grid-cols-[minmax(250px,357px)_repeat(4,minmax(0,1fr))] min-[1440px]:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-[10px] lg:pb-0">
-                <span class="font-serif text-[20px] text-muted">Plan details</span>
-                <span class="text-[14px] font-bold text-ink">Standard</span>
-                <span class="text-[14px] font-bold text-ink">Advanced</span>
-                <span class="text-[14px] font-bold text-ink">Pro</span>
-                <span class="text-[14px] font-bold text-ink">Business</span>
-              </div>
-
-              {compareRows.map((row) => (
-                <div class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-4 last:border-b-0 lg:h-14 lg:grid-cols-[minmax(250px,357px)_repeat(4,minmax(0,1fr))] min-[1440px]:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-2 lg:pb-0">
-                  <span class="text-[14px] font-semibold text-ink">{row.label}</span>
-                  {row.values.map((value) => (
-                    <span class="text-[14px] text-muted">{value}</span>
-                  ))}
+            <div class="mt-10 overflow-x-auto rounded-[22px] bg-cream pb-2 lg:mt-[66px]">
+              <div class="min-w-[860px] px-6 lg:min-w-0 lg:px-6">
+                <div class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-[18px] lg:h-[62px] lg:grid-cols-[minmax(250px,357px)_repeat(4,minmax(0,1fr))] min-[1440px]:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-[10px] lg:pb-0">
+                  <span class="font-serif text-[20px] text-muted">Plan details</span>
+                  <span class="text-[14px] font-bold text-ink">Standard</span>
+                  <span class="text-[14px] font-bold text-ink">Advanced</span>
+                  <span class="text-[14px] font-bold text-ink">Pro</span>
+                  <span class="text-[14px] font-bold text-ink">Business</span>
                 </div>
-              ))}
+
+                {compareRows.map((row) => (
+                  <div class="grid grid-cols-[1.6fr_repeat(4,1fr)] items-center border-b border-border/60 py-4 last:border-b-0 lg:h-14 lg:grid-cols-[minmax(250px,357px)_repeat(4,minmax(0,1fr))] min-[1440px]:grid-cols-[357px_repeat(3,230px)_minmax(0,1fr)] lg:pt-2 lg:pb-0">
+                    <span class="text-[14px] font-semibold text-ink">{row.label}</span>
+                    {row.values.map((value) => (
+                      <span class="text-[14px] text-muted">{value}</span>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Container>
