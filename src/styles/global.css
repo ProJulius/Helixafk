@@ -120,12 +120,15 @@ html[data-theme="dark"] .theme-toggle .sun-icon {
 }
 
 /*
- * The feature list uses small pixel-art PNGs drawn for the light background.
- * Flipping luminance keeps them legible on the dark surface without touching
- * the artwork itself.
+ * The feature list uses small pixel-art PNGs drawn for a light surface, so
+ * recolouring them always looks wrong. On dark they sit on a soft mat instead,
+ * which keeps every icon in the artwork's own colours. The ring adds the mat's
+ * size without taking any layout space.
  */
 html[data-theme="dark"] .feature-icon {
-  filter: invert(1) hue-rotate(180deg) brightness(1.05);
+  background-color: var(--icon-mat);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--icon-mat);
 }
 
 /* Visually hidden but available to assistive technology. */
