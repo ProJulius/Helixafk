@@ -38,7 +38,16 @@ const { plan, tall = false, href = "/pricing" } = Astro.props;
     {plan.benefits.map((benefit) => (
       <li class="flex items-center gap-[12px] text-[16px] leading-none text-body lg:gap-[8px] lg:text-[14px]">
         <Icon name="check" class="h-[18px] w-[18px] shrink-0 text-accent lg:h-4 lg:w-4" />
-        <span>{benefit}</span>
+        {benefit === "View all perks" ? (
+          <a
+            href="/pricing#compare"
+            class="text-body no-underline transition-colors duration-200 hover:text-berry"
+          >
+            {benefit}
+          </a>
+        ) : (
+          <span>{benefit}</span>
+        )}
       </li>
     ))}
   </ul>

@@ -2,8 +2,9 @@
 
 Official marketing and documentation site for Helix AFK.
 
-**Status:** milestone 0, the foundation. The homepage currently shows a temporary design-system
-preview (`noindex`) until the real sections land in milestone 1.
+**Status:** every designed page is built 1:1 from the Figma source — home, features, pricing, FAQ,
+documentation (with article pages) and the legal placeholders. Light is the default theme, with a
+dark theme behind the switch in the header.
 
 ## Stack
 
@@ -37,12 +38,14 @@ pnpm preview    # serve the built output
 
 ```
 src/
-  components/     Nav, Footer, Button, Container, Eyebrow
+  components/     Nav, Footer, Button, Container, PlanCard, FaqList, icons
+  data/           Copy and pricing data; site.ts holds the dashboard URL
   layouts/        BaseLayout (head, fonts, skip link)
-  pages/          Routes; index.astro is the temporary milestone 0 page
+  pages/          Routes (marketing, documentation, legal, 404)
   styles/         tokens.css (raw palette, type, spacing) and global.css
 public/
   brand/          Logo sizes and the Open Graph card
+  scripts/        site.js (menu, docs search) and theme.js (theme bootstrap)
   .well-known/    security.txt
 assets/           Brand source artwork
 scripts/          Asset generation
@@ -63,6 +66,15 @@ Contrast is checked against the cream canvas (`#FFF9F6`), not assumed:
 | `--muted`      | 3.5:1          | Decorative text only              |
 | `--accent`     | 3.8:1          | Fills and icons, never small text |
 | `--berry`      | 6.2:1          | Links and small accent text       |
+
+## Theme
+
+`html[data-theme="dark"]` in `tokens.css` redefines the same palette roles, so components never carry
+dark-mode variants of their own. `public/scripts/theme.js` runs synchronously in `<head>`: it applies
+the saved choice before the first paint, keeps `theme-color` in sync and powers the header switch.
+Light stays the default; a choice is stored under `helix-theme` and nowhere else.
+
+Dashboard links all read `dashboardUrl` from `src/data/site.ts`.
 
 ## Security baseline
 

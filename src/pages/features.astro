@@ -5,8 +5,7 @@ import Footer from "../components/Footer.astro";
 import Container from "../components/Container.astro";
 import Button from "../components/Button.astro";
 import { featureGroups, featureCount } from "../data/features";
-
-const dashboardUrl = "https://helixafk.com";
+import { dashboardUrl } from "../data/site";
 ---
 
 <BaseLayout
@@ -52,7 +51,7 @@ const dashboardUrl = "https://helixafk.com";
                       {group.items.length}
                     </span>
                   </div>
-                  <div class="mt-[20px] h-px bg-[#F3E1E5]" aria-hidden="true"></div>
+                  <div class="mt-[20px] h-px bg-hairline" aria-hidden="true"></div>
                   <ul class="mt-[12px]">
                     {group.items.map((item) => (
                       <li class="flex h-9 items-center gap-[10px]">
@@ -61,7 +60,7 @@ const dashboardUrl = "https://helixafk.com";
                           alt=""
                           width="16"
                           height="16"
-                          class="h-4 w-4 shrink-0"
+                          class="feature-icon h-4 w-4 shrink-0"
                           loading="lazy"
                         />
                         <span class="text-[14px] leading-none text-body">{item.label}</span>

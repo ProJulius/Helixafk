@@ -12,8 +12,7 @@ import PlanCard from "../components/PlanCard.astro";
 import FaqList from "../components/FaqList.astro";
 import { plans } from "../data/plans";
 import { homeFaq } from "../data/faq";
-
-const dashboardUrl = "https://helixafk.com";
+import { dashboardUrl } from "../data/site";
 
 const macroCards = [
   {
@@ -228,7 +227,7 @@ const features = [
       <!-- Split panel -->
       <section class="pt-[93px] lg:pt-[102px]">
         <Container>
-          <div class="rounded-[24px] bg-[#EFC3D3] px-6 pt-10 pb-6 lg:min-h-[648px] lg:px-[44px] lg:pt-[50px] lg:pb-[59px]">
+          <div class="rounded-[24px] bg-blush px-6 pt-10 pb-6 lg:min-h-[648px] lg:px-[44px] lg:pt-[50px] lg:pb-[59px]">
             <div class="grid grid-cols-1 gap-10 min-[1200px]:grid-cols-[minmax(0,1fr)_536px] min-[1200px]:items-start min-[1200px]:gap-[56px]">
               <div>
                 <p class="font-mono text-[10px] leading-[12px] text-berry uppercase lg:text-[16px] lg:leading-[16px] lg:font-semibold lg:tracking-normal">
@@ -327,7 +326,7 @@ const features = [
             </a>
           </div>
 
-          <div class="mt-[87px] grid grid-cols-1 gap-[46px] sm:grid-cols-2 sm:gap-5 lg:mt-[68px] lg:grid-cols-[repeat(4,289px)] lg:gap-[31px]">
+          <div class="mt-[87px] grid grid-cols-1 gap-[46px] sm:grid-cols-2 sm:gap-5 lg:mt-[68px] lg:grid-cols-2 lg:gap-5 min-[1440px]:grid-cols-[repeat(4,289px)] min-[1440px]:gap-[31px]">
             {features.map((feature) => (
               <article class="min-h-[164px] rounded-[20px] border border-border bg-cream p-4 lg:h-[232px] lg:min-h-0 lg:p-6">
                 <span class="grid h-10 w-10 place-items-center rounded-[12px] border border-border bg-panel text-accent">
@@ -355,7 +354,7 @@ const features = [
             lead="Four options. Fair Prices with many advantages."
           />
 
-          <div class="mt-[48px] grid grid-cols-1 gap-[49px] lg:mt-[73px] lg:grid-cols-[repeat(4,287px)] lg:gap-[33px]">
+          <div class="mt-[48px] grid grid-cols-1 gap-[49px] lg:mt-[73px] lg:grid-cols-2 lg:gap-6 min-[1440px]:grid-cols-[repeat(4,287px)] min-[1440px]:gap-[33px]">
             {plans.map((plan) => (
               <PlanCard plan={plan} />
             ))}
@@ -381,7 +380,7 @@ const features = [
       <!-- CTA -->
       <section class="pt-[57px] pb-[100px] lg:pt-[121px] lg:pb-[2px]">
         <Container>
-          <div class="flex min-h-[262px] flex-col justify-center rounded-[24px] bg-[#EFC3D3] px-6 py-[30px] text-center lg:min-h-[318px] lg:justify-start lg:pt-[48px] lg:pb-0 lg:py-0">
+          <div class="flex min-h-[262px] flex-col justify-center rounded-[24px] bg-blush px-6 py-[30px] text-center lg:min-h-[318px] lg:justify-start lg:pt-[48px] lg:pb-0 lg:py-0">
             <h2 class="text-[40px] leading-[1.15] tracking-normal lg:text-[52px] lg:leading-[71px]">
               <span class="lg:hidden">
                 Go offline.

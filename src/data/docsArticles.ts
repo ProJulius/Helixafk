@@ -1188,7 +1188,7 @@ export const docsArticles: DocArticle[] = [
         blocks: [
           {
             type: "p",
-            text: "Every server. Helix AFK connects the same way the Minecraft client does, and your plan does not restrict which server you join.",
+            text: "Every server. Helix AFK connects the same way Minecraft does, and your plan does not restrict which server you join.",
           },
         ],
       },

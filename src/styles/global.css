@@ -13,6 +13,9 @@
   --color-accent: var(--accent);
   --color-berry: var(--berry);
   --color-border: var(--border);
+  --color-blush: var(--blush);
+  --color-hairline: var(--hairline);
+  --color-status-ok: var(--status-ok);
 
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
@@ -97,6 +100,32 @@
 /* Documentation cards filtered by the search field. */
 [data-doc-card][hidden] {
   display: none;
+}
+
+/* Theme switch: hidden without JS, and the icon matches the current theme. */
+html:not(.js) .theme-toggle {
+  display: none;
+}
+
+.theme-toggle .sun-icon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .moon-icon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .sun-icon {
+  display: block;
+}
+
+/*
+ * The feature list uses small pixel-art PNGs drawn for the light background.
+ * Flipping luminance keeps them legible on the dark surface without touching
+ * the artwork itself.
+ */
+html[data-theme="dark"] .feature-icon {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
 }
 
 /* Visually hidden but available to assistive technology. */

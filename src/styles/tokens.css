@@ -14,6 +14,8 @@
  */
 
 :root {
+  color-scheme: light;
+
   /* Palette */
   --rose: #f6d9e3;
   --rose-deep: #f4cbd9;
@@ -26,6 +28,9 @@
   --accent: #d94f7a;
   --berry: #a92f58;
   --border: #e7c9d4;
+  --blush: #efc3d3;
+  --hairline: #f3e1e5;
+  --status-ok: #2f9e6e;
 
   /* Typography */
   --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -44,6 +49,31 @@
   --radius-lg: 1.5rem;
   --radius-pill: 999px;
   --shadow-soft: 0 18px 40px -24px rgb(42 23 32 / 0.28);
+}
+
+/*
+ * Dark theme
+ * ----------
+ * Same roles, inverted values. Components read these variables only, so the
+ * layout stays identical and the palette flips.
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --rose: #1a0f14;
+  --rose-deep: #241319;
+  --cream: #22141a;
+  --panel: #2e1a22;
+  --ink: #fff2f5;
+  --body-text: #d3b8c2;
+  --muted: #96737f;
+  --muted-text: #b496a1;
+  --accent: #f07ea1;
+  --berry: #ff93b4;
+  --border: #4a2c39;
+  --blush: #3a1f2a;
+  --hairline: #3a222c;
+  --status-ok: #6fd8a6;
 }
 
 @media (min-width: 900px) {
