@@ -6,6 +6,7 @@ import Container from "../../components/Container.astro";
 import DocsSidebar from "../../components/DocsSidebar.astro";
 import { docsArticles } from "../../data/docsArticles";
 import type { DocArticle, DocBlock } from "../../data/docsArticles";
+import { docsTopics } from "../../data/docs";
 
 export function getStaticPaths() {
   return docsArticles.map((article) => ({
@@ -20,12 +21,8 @@ interface Props {
 
 const { article } = Astro.props;
 
-// Reading order across the whole docs section.
-const chain = [
-  { label: "Welcome to Helix AFK", href: "/docs" },
-  { label: "Getting started", href: "/docs/getting-started" },
-  ...docsArticles.map((entry) => ({ label: entry.title, href: `/docs/${entry.slug}` })),
-];
+// Reading order comes from the sidebar, so the chain can never drift from it.
+const chain = docsTopics.map((topic) => ({ label: topic.title, href: topic.href }));
 const position = chain.findIndex((entry) => entry.href === `/docs/${article.slug}`);
 const previous = chain[position - 1];
 const next = chain[position + 1];
@@ -159,10 +156,14 @@ const paragraphClass = (previousBlock?: DocBlock) => {
             </div>
 
             <!-- Prev / next -->
-            <div class="mt-10 flex items-center justify-between gap-6 border-t border-border/70 pt-6 text-[15px] lg:mt-[58px] lg:pt-[39px] lg:text-[16px]">
-              <a href={previous.href} class="text-body no-underline hover:text-berry">
-                <span aria-hidden="true">←</span> Previous: {previous.label}
-              </a>
+            <div
+              class={`mt-10 flex items-center gap-6 border-t border-border/70 pt-6 text-[15px] lg:mt-[58px] lg:pt-[39px] lg:text-[16px] ${previous ? "justify-between" : "justify-end"}`}
+            >
+              {previous && (
+                <a href={previous.href} class="text-body no-underline hover:text-berry">
+                  <span aria-hidden="true">←</span> Previous: {previous.label}
+                </a>
+              )}
               {next && (
                 <a href={next.href} class="font-semibold text-berry no-underline hover:text-ink">
                   Next: {next.label}

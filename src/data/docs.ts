@@ -18,7 +18,7 @@ export const docsTopics: DocsTopic[] = [
     description: "What Helix AFK is and how cloud AFK keeps accounts online.",
     articles: 1,
     icon: "spark",
-    href: "/docs",
+    href: "/docs/welcome",
   },
   {
     group: "Start here",

@@ -22,17 +22,44 @@ export type DocArticle = {
 
 /**
  * Documentation articles, in sidebar order.
- * "Welcome to Helix AFK" is the /docs index and "Getting started" is a
- * standalone page; both are part of the previous/next chain defined in
- * src/pages/docs/[slug].astro.
+ * One page per topic, and each page carries as many sections as the article
+ * count printed on its documentation card.
  */
 export const docsArticles: DocArticle[] = [
+  {
+    slug: "welcome",
+    title: "Welcome to Helix AFK",
+    group: "Start here",
+    description: "What Helix AFK is and how cloud AFK keeps accounts online.",
+    readTime: "2 min read",
+    updated: "14.11",
+    sections: [
+      {
+        id: "what-helix-afk-is",
+        title: "What Helix AFK is",
+        blocks: [
+          {
+            type: "p",
+            text: "Helix AFK is a hosted Minecraft AFK service. It keeps your connected account online on the server you choose, while you manage accounts, sessions, and macros from the dashboard.",
+          },
+          {
+            type: "p",
+            text: "The bot runs on Helix AFK’s infrastructure, so your computer can stay off. Closing the browser does not stop a session; only the stop button does.",
+          },
+          {
+            type: "p",
+            text: "The rest of the documentation is grouped by what you want to do: set up an account, run a bot, add proxies, build macros, or fix a problem. If you are new, read Getting started next.",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "accounts",
     title: "Accounts",
     group: "Your setup",
     description: "Link, re-authenticate, and remove Minecraft accounts.",
-    readTime: "6 min read",
+    readTime: "7 min read",
     updated: "14.11",
     sections: [
       {
@@ -88,15 +115,11 @@ export const docsArticles: DocArticle[] = [
         blocks: [
           {
             type: "p",
-            text: "How many accounts you can link depends on your plan. Each linked account runs its own session and can point at a different server.",
+            text: "Each linked account runs its own session and can point at a different server.",
           },
           {
             type: "bullets",
             items: [
-              {
-                lead: "Account slots",
-                text: "Standard includes one account, Advanced five, Pro fifteen, and Business fifty.",
-              },
               {
                 lead: "Separate sessions",
                 text: "Each account connects on its own, so one disconnect does not stop the others.",
@@ -105,6 +128,30 @@ export const docsArticles: DocArticle[] = [
                 lead: "Shared macros",
                 text: "Macros belong to the account they were created for. Copy the routine when you set up a second account.",
               },
+              {
+                lead: "One dashboard",
+                text: "Open any account from the Accounts section to change its server, proxies, or macros without touching the others.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "The account list shows every linked account with its current session state, so you can spot the one that needs attention.",
+          },
+        ],
+      },
+      {
+        id: "account-slots-and-plan-limits",
+        title: "Account slots and plan limits",
+        blocks: [
+          { type: "p", text: "How many accounts you can link depends on your plan." },
+          {
+            type: "bullets",
+            items: [
+              { lead: "Standard", text: "1 account slot." },
+              { lead: "Advanced", text: "5 account slots." },
+              { lead: "Pro", text: "15 account slots." },
+              { lead: "Business", text: "50 account slots." },
             ],
           },
           {
@@ -140,6 +187,34 @@ export const docsArticles: DocArticle[] = [
           },
         ],
       },
+      {
+        id: "a-link-that-keeps-failing",
+        title: "A link that keeps failing",
+        blocks: [
+          {
+            type: "p",
+            text: "If the authentication window closes or the account never appears, the sign-in did not finish.",
+          },
+          {
+            type: "steps",
+            items: [
+              "Start a fresh link from the dashboard.",
+              "Use the Microsoft account that owns Minecraft, not a work or family alias.",
+              "Approve the sign-in and leave the window open until it confirms.",
+              "Return to the dashboard and refresh the page.",
+            ],
+          },
+          {
+            type: "p",
+            text: "An account that still does not appear after a second attempt is usually held back by a Microsoft security setting, such as a pending password change or a parental control.",
+          },
+          {
+            type: "callout",
+            label: "Note",
+            text: "Support can check the attempt from our side, but only after the Microsoft step is finished. Send the account name and roughly when you tried.",
+          },
+        ],
+      },
     ],
   },
   {
@@ -147,7 +222,7 @@ export const docsArticles: DocArticle[] = [
     title: "Running bots",
     group: "Your setup",
     description: "Start, stop, and keep accounts online without your PC.",
-    readTime: "5 min read",
+    readTime: "4 min read",
     updated: "14.11",
     sections: [
       {
@@ -170,6 +245,10 @@ export const docsArticles: DocArticle[] = [
           {
             type: "p",
             text: "Press stop at any time to end the session. The account leaves the server immediately and keeps the slot on your plan.",
+          },
+          {
+            type: "p",
+            text: "The dashboard shows the state of every account: connecting, online, reconnecting, or stopped, and the activity log records what happened and when.",
           },
         ],
       },
@@ -223,20 +302,6 @@ export const docsArticles: DocArticle[] = [
           },
         ],
       },
-      {
-        id: "watching-a-session",
-        title: "Watching a session",
-        blocks: [
-          {
-            type: "p",
-            text: "The dashboard shows the current state of every account: connecting, online, reconnecting, or stopped. The activity log records what happened and when.",
-          },
-          {
-            type: "p",
-            text: "Use it when you want to confirm that a bot joined, see why it left, or check that a macro ran while you were away.",
-          },
-        ],
-      },
     ],
   },
   {
@@ -244,7 +309,7 @@ export const docsArticles: DocArticle[] = [
     title: "Proxies",
     group: "Your setup",
     description: "Default IPs, additional proxies, and custom setups.",
-    readTime: "5 min read",
+    readTime: "6 min read",
     updated: "14.11",
     sections: [
       {
@@ -305,6 +370,29 @@ export const docsArticles: DocArticle[] = [
         ],
       },
       {
+        id: "checking-your-proxy",
+        title: "Checking your proxy",
+        blocks: [
+          {
+            type: "p",
+            text: "The account shows which proxy it is using next to the session state, so you can confirm the change without joining the server.",
+          },
+          {
+            type: "steps",
+            items: [
+              "Open the account in the dashboard.",
+              "Read the proxy line under the session state.",
+              "Restart the session if it still shows the default address.",
+              "Check the activity log for the connection entry.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Some servers print the connecting address in their own logs, which is the quickest way to confirm that the proxy was applied.",
+          },
+        ],
+      },
+      {
         id: "custom-proxies",
         title: "Custom proxies",
         blocks: [
@@ -326,7 +414,7 @@ export const docsArticles: DocArticle[] = [
     title: "Macros",
     group: "Automation",
     description: "Triggers, actions, slots, and building your own routines.",
-    readTime: "6 min read",
+    readTime: "8 min read",
     updated: "14.11",
     sections: [
       {
@@ -390,33 +478,124 @@ export const docsArticles: DocArticle[] = [
               { lead: "Stop", text: "Ends the macro without touching the session." },
             ],
           },
+        ],
+      },
+      {
+        id: "waiting-between-actions",
+        title: "Waiting between actions",
+        blocks: [
           {
             type: "p",
-            text: "Add a short wait between actions when the server needs time to respond.",
+            text: "A wait action pauses the macro before the next step. It is what keeps two commands from arriving in the same tick.",
+          },
+          {
+            type: "p",
+            text: "Use a short wait after anything the server has to answer, such as a command that opens a menu or a message that triggers another reply.",
+          },
+          {
+            type: "bullets",
+            items: [
+              {
+                lead: "Too short",
+                text: "Commands stack up and the server ignores the second one.",
+              },
+              {
+                lead: "Too long",
+                text: "The routine misses the moment it was meant to react to.",
+              },
+            ],
           },
         ],
       },
       {
-        id: "macro-slots-and-testing",
-        title: "Macro slots and testing",
+        id: "macro-slots",
+        title: "Macro slots",
         blocks: [
           {
             type: "p",
             text: "Macro slots follow your plan: one on Standard, five on Advanced, fifteen on Pro, and unlimited on Business.",
           },
           {
+            type: "p",
+            text: "A macro uses one slot per account, so the same routine on three accounts uses three slots. Deleting a macro frees its slot immediately.",
+          },
+        ],
+      },
+      {
+        id: "testing-a-macro",
+        title: "Testing a macro",
+        blocks: [
+          {
+            type: "p",
+            text: "Test with the session online and the console open, so you can see both the trigger and the result.",
+          },
+          {
             type: "steps",
             items: [
-              "Enable the macro.",
-              "Start the session.",
-              "Trigger the macro once and watch the activity log.",
-              "Adjust the trigger or actions if nothing happens.",
+              "Enable the macro and start the session.",
+              "Trigger the macro once by hand.",
+              "Watch the console for the action it performed.",
+              "Read the activity log if nothing happened.",
+              "Adjust the trigger or the waits, then test again.",
             ],
           },
           {
             type: "callout",
             label: "Note",
             text: "If a macro does not fire, check that it is enabled and that the trigger still matches the message or command you expect.",
+          },
+        ],
+      },
+      {
+        id: "common-routines",
+        title: "Common routines",
+        blocks: [
+          {
+            type: "p",
+            text: "Most macros people build fall into a handful of shapes.",
+          },
+          {
+            type: "bullets",
+            items: [
+              {
+                lead: "Welcome message",
+                text: "Join trigger, one chat action. Greets the server after every reconnect.",
+              },
+              {
+                lead: "Auto-reply",
+                text: "Chat trigger with a keyword, then a chat action back.",
+              },
+              {
+                lead: "Timed command",
+                text: "Interval trigger with a single command, useful for votes and dailies.",
+              },
+              {
+                lead: "Queue check",
+                text: "Interval trigger, command action, then a wait before the next poll.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "disabling-a-macro",
+        title: "Disabling a macro",
+        blocks: [
+          {
+            type: "p",
+            text: "Disabling stops the macro from firing but keeps its settings, which is what you want when you are editing a trigger.",
+          },
+          {
+            type: "steps",
+            items: [
+              "Open the account that owns the macro.",
+              "Switch the macro off.",
+              "Save the change.",
+            ],
+          },
+          {
+            type: "p",
+            text: "The session keeps running, and any other enabled macros continue to work.",
           },
         ],
       },
@@ -517,7 +696,7 @@ export const docsArticles: DocArticle[] = [
     title: "Plans and billing",
     group: "Account & plans",
     description: "Prices, included limits, and what each plan adds.",
-    readTime: "5 min read",
+    readTime: "7 min read",
     updated: "14.11",
     sections: [
       {
@@ -548,7 +727,7 @@ export const docsArticles: DocArticle[] = [
           },
           {
             type: "p",
-            text: "Prices are shown excluding VAT. The total is confirmed at checkout before you pay.",
+            text: "The total is confirmed at checkout before you pay.",
           },
         ],
       },
@@ -558,7 +737,7 @@ export const docsArticles: DocArticle[] = [
         blocks: [
           {
             type: "p",
-            text: "Checkout is handled by SellAuth. Card and wallet payments run through PayPal; crypto payments are sent to the owner’s TrustWallet address.",
+            text: "Checkout is handled by SellAuth, which confirms the payment and activates the plan.",
           },
           {
             type: "steps",
@@ -572,6 +751,37 @@ export const docsArticles: DocArticle[] = [
           {
             type: "p",
             text: "Your plan activates after the payment clears. If the dashboard still shows the old plan, refresh it before you contact support.",
+          },
+        ],
+      },
+      {
+        id: "payment-methods",
+        title: "Payment methods",
+        blocks: [
+          {
+            type: "p",
+            text: "SellAuth offers two ways to pay, and both activate the same plan.",
+          },
+          {
+            type: "bullets",
+            items: [
+              {
+                lead: "PayPal",
+                text: "Available for every plan, and used for card and wallet payments.",
+              },
+              {
+                lead: "Crypto",
+                text: "Sent to the owner’s TrustWallet address using the amount shown at checkout.",
+              },
+              {
+                lead: "Confirmation",
+                text: "The plan activates once PayPal or the network confirms the transfer.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Crypto payments are final once the network confirms them, so send the exact amount shown at checkout.",
           },
         ],
       },
@@ -595,6 +805,25 @@ export const docsArticles: DocArticle[] = [
         ],
       },
       {
+        id: "vat-and-receipts",
+        title: "VAT and receipts",
+        blocks: [
+          {
+            type: "p",
+            text: "Prices are shown excluding VAT. The total is confirmed at checkout before you pay.",
+          },
+          {
+            type: "p",
+            text: "Receipts come from SellAuth, and PayPal or the crypto network provides its own confirmation.",
+          },
+          {
+            type: "callout",
+            label: "Note",
+            text: "Keep your checkout email handy. Support needs it to find a payment, and it is the fastest way to resolve a billing question.",
+          },
+        ],
+      },
+      {
         id: "refunds-and-invoices",
         title: "Refunds and invoices",
         blocks: [
@@ -604,12 +833,7 @@ export const docsArticles: DocArticle[] = [
           },
           {
             type: "p",
-            text: "Payment receipts come from SellAuth, and PayPal or the crypto network provides its own confirmation.",
-          },
-          {
-            type: "callout",
-            label: "Note",
-            text: "Keep your checkout email handy. Support needs it to find a payment, and it is the fastest way to resolve a billing question.",
+            text: "Send the account email and the date of payment; together they are usually enough to trace an order.",
           },
         ],
       },
@@ -756,25 +980,19 @@ export const docsArticles: DocArticle[] = [
                 lead: "Session data",
                 text: "Activity log entries, macro settings, and proxy settings.",
               },
+              {
+                lead: "Billing",
+                text: "The plan on the account and the SellAuth order that activated it.",
+              },
             ],
           },
           {
             type: "p",
             text: "We do not store your Microsoft password, and we do not read your Minecraft chat for advertising.",
           },
-        ],
-      },
-      {
-        id: "payment-data",
-        title: "Payment data",
-        blocks: [
           {
             type: "p",
-            text: "Payments are processed by SellAuth. Card and wallet details are handled by PayPal, and crypto payments go to the owner’s TrustWallet address.",
-          },
-          {
-            type: "p",
-            text: "Helix AFK never sees or stores full card numbers. Billing questions are answered by support using the email you used at checkout.",
+            text: "Payments are processed by SellAuth. Card and wallet details are handled by PayPal, and crypto payments go to the owner’s TrustWallet address, so full card numbers never reach our servers.",
           },
         ],
       },
@@ -860,6 +1078,29 @@ export const docsArticles: DocArticle[] = [
                 text: "A session you stopped stays stopped until you start it again.",
               },
             ],
+          },
+        ],
+      },
+      {
+        id: "the-account-is-stuck-on-connecting",
+        title: "The account is stuck on connecting",
+        blocks: [
+          {
+            type: "p",
+            text: "Connecting that never finishes is different from a disconnect: the session is trying, but the server never completes the handshake.",
+          },
+          {
+            type: "steps",
+            items: [
+              "Confirm the server address, including any custom port.",
+              "Check whether the server is online and accepting players.",
+              "Restart the session.",
+              "Try a second account if your plan has one, to see whether the problem follows the server.",
+            ],
+          },
+          {
+            type: "p",
+            text: "A server that is online but full will also keep the session waiting, and some servers queue connections until a slot frees up.",
           },
         ],
       },
