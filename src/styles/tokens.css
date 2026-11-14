@@ -33,10 +33,10 @@
   --font-code: "Cascadia Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   /* Layout */
-  --page-max: 75rem;
+  --page-max: 90rem;
   --gutter: 1.25rem;
   --section-y: 4.5rem;
-  --nav-h: 4.75rem;
+  --nav-h: 4rem;
 
   /* Radii and elevation */
   --radius-sm: 0.625rem;
@@ -50,5 +50,12 @@
   :root {
     --gutter: 2.5rem;
     --section-y: 7rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 5rem;
+    --nav-h: 4.5rem;
   }
 }

@@ -1,0 +1,91 @@
+---
+import Icon from "./Icon.astro";
+import type { FaqItem } from "../data/faq";
+
+interface Props {
+  items: FaqItem[];
+  class?: string;
+  group?: string;
+  variant?: "home" | "page" | "compact";
+  openFirst?: boolean;
+  single?: boolean;
+}
+
+const {
+  items,
+  class: className,
+  group = "faq",
+  variant = "home",
+  openFirst = true,
+  single = false,
+} = Astro.props;
+
+const summaryClass =
+  variant === "home"
+    ? "min-h-[60px] py-4 text-[16px] lg:min-h-[62px]"
+    : variant === "page"
+      ? "min-h-[66px] py-4 text-[14px]"
+      : "min-h-[34px] py-0 text-[16px]";
+
+const answerClass =
+  variant === "home"
+    ? "max-w-[600px] pb-5 text-[15px] leading-[24px] lg:text-[14px] lg:leading-[23px]"
+    : variant === "page"
+      ? "max-w-[560px] pb-4 text-[13px] leading-[22px]"
+      : "max-w-[560px] pb-2 text-[13px] leading-[20px]";
+---
+
+<div
+  class:list={[
+    single ? "grid grid-cols-1" : "grid grid-cols-1 md:grid-cols-2 md:gap-x-10",
+    className,
+  ]}
+  data-faq
+>
+  {items.map((item, index) => (
+    <details
+      name={group}
+      open={openFirst && index === 0}
+      class:list={[
+        "faq-item self-start",
+        variant === "compact"
+          ? "border-b border-border"
+          : "border-t border-border first:border-t-0",
+        variant === "home" && "min-h-[116px] lg:min-h-0",
+      ]}
+    >
+      <summary
+        class:list={[
+          "flex cursor-pointer list-none items-center justify-between gap-6 leading-snug font-semibold text-ink",
+          summaryClass,
+        ]}
+      >
+        {item.question}
+        <span class="faq-plus grid h-[18px] w-[18px] shrink-0 place-items-center text-body">
+          <Icon name="plus" class="h-[18px] w-[18px]" />
+        </span>
+      </summary>
+      <p class:list={["text-body", answerClass]}>{item.answer}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--berry);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  details[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-plus {
+    transition: transform 180ms ease;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Container from "../components/Container.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  active?: string;
+  note?: string;
+}
+
+const { eyebrow, title, description, active, note } = Astro.props;
+---
+
+<BaseLayout title={`${eyebrow} — Helix AFK`} description={description} noindex>
+  <div class="bg-rose">
+    <Nav active={active} />
+
+    <main id="main">
+      <Container class="py-16 lg:py-24">
+        <div class="mx-auto max-w-2xl rounded-[24px] border border-border bg-cream p-8 lg:p-12">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 class="mt-4 text-[clamp(2.25rem,4.6vw,3.25rem)] leading-[1.08]">{title}</h1>
+          <p class="mt-5 text-[17px] leading-[1.7] text-body">{description}</p>
+          {note && (
+            <p class="mt-6 rounded-xl border border-border bg-panel px-4 py-3 text-[13px] leading-relaxed text-muted-text">
+              {note}
+            </p>
+          )}
+          <div class="mt-9 flex flex-wrap gap-3">
+            <Button href="/" arrow>
+              Back to home
+            </Button>
+            <Button href="mailto:support@helixafk.com" variant="secondary">
+              Contact support
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>
