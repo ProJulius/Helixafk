@@ -31,7 +31,6 @@
   --blush: #efc3d3;
   --hairline: #f3e1e5;
   --status-ok: #2f9e6e;
-  --icon-mat: transparent;
 
   /* Typography */
   --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -75,7 +74,6 @@ html[data-theme="dark"] {
   --blush: #3a1f2a;
   --hairline: #3a222c;
   --status-ok: #6fd8a6;
-  --icon-mat: #f6e6ec;
 }
 
 @media (min-width: 900px) {

@@ -120,15 +120,12 @@ html[data-theme="dark"] .theme-toggle .sun-icon {
 }
 
 /*
- * The feature list uses small pixel-art PNGs drawn for a light surface, so
- * recolouring them always looks wrong. On dark they sit on a soft mat instead,
- * which keeps every icon in the artwork's own colours. The ring adds the mat's
- * size without taking any layout space.
+ * The feature list uses small pixel-art PNGs drawn for a light surface. In dark
+ * mode they keep their own colours and sit straight on the background; a small
+ * brightness lift is enough to keep the near-black artwork readable.
  */
 html[data-theme="dark"] .feature-icon {
-  background-color: var(--icon-mat);
-  border-radius: 3px;
-  box-shadow: 0 0 0 2px var(--icon-mat);
+  filter: brightness(1.5) saturate(1.05);
 }
 
 /* Visually hidden but available to assistive technology. */
