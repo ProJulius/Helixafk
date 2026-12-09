@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Macros - Helix AFK</title>
+    <meta name="description" content="Pick a macro preset, tune the trigger and steps, then assign it to any account.">
+    <meta name="theme-color" content="#FFF9F6">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/helix.css?v=20261118-ui5">
+    <link rel="stylesheet" href="/assets/macros.css?v=20261118-ui10">
+    <script src="/scripts/page-boot.js?v=20261118-ui5"></script>
+  </head>
+  <body class="site-page macro-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header macro-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Helix AFK home">
+          <img class="brand-mark" src="/android-chrome-192x192.png" alt="" width="30" height="30" decoding="async">
+          <span class="brand-word">Helix <em>macros</em></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/dashboard/macros" aria-current="page">Macros</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-ghost btn-small" href="/dashboard">Dashboard</a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
+            <span class="sr-only">Open navigation</span>
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-mobile-nav hidden>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/dashboard/macros" aria-current="page">Macros</a>
+        <a href="/#faq">FAQ</a>
+        <button class="mobile-signout" type="button" data-logout>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="macro-main" id="main">
+      <section class="macro-loading" data-loading aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        <p>Loading your macro studio...</p>
+      </section>
+
+      <section class="macro-locked" data-locked hidden>
+        <div class="locked-card reveal">
+          <p class="kicker">Redeem first</p>
+          <h1 class="display">Your macro studio is locked.</h1>
+          <p class="section-copy">Redeem a license key on the dashboard to build custom macros.</p>
+          <a class="btn btn-pink btn-block" href="/dashboard">Open the dashboard</a>
+        </div>
+      </section>
+
+      <div class="macro-app" data-app hidden>
+        <div class="macro-shell">
+          <section class="macro-presets" aria-labelledby="presets-title">
+            <div class="presets-head">
+              <div class="presets-head-copy">
+                <p class="kicker">Start with a preset</p>
+                <h1 class="display presets-title" id="presets-title">Presets.</h1>
+              </div>
+              <div class="presets-tools">
+                <label class="preset-search">
+                  <span class="preset-search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="m15.7 15.7 4 4"/></svg>
+                  </span>
+                  <span class="sr-only">Search presets</span>
+                  <input class="input" type="search" autocomplete="off" spellcheck="false" placeholder="Search presets" data-preset-search>
+                </label>
+                <div class="segmented preset-sort" role="group" aria-label="Sort presets">
+                  <button type="button" class="is-active" data-preset-sort="newest" aria-pressed="true">Newest</button>
+                  <button type="button" data-preset-sort="popular" aria-pressed="false">Popular</button>
+                  <button type="button" data-preset-sort="all" aria-pressed="false">All</button>
+                </div>
+                <span class="preset-count" data-preset-count>6 presets</span>
+              </div>
+            </div>
+            <div class="preset-grid" data-preset-grid></div>
+          </section>
+
+          <section class="macro-builder" aria-labelledby="builder-title">
+            <div class="builder-head">
+              <div class="builder-head-copy">
+                <p class="kicker">Build 1</p>
+                <h2 class="display builder-title" id="builder-title">Builder.</h2>
+              </div>
+              <div class="builder-head-actions">
+                <span class="macro-save-state" data-save-state>Saved</span>
+                <button class="btn btn-ghost btn-small" type="button" data-run>Run now</button>
+                <button class="btn btn-ghost btn-small" type="button" data-reset>Reset</button>
+                <button class="btn btn-pink btn-small" type="button" data-save>Save macro</button>
+              </div>
+            </div>
+
+            <div class="builder-meta">
+              <label class="macro-name-field">
+                <span class="sr-only">Macro name</span>
+                <input class="input" type="text" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Name this macro" data-name>
+              </label>
+              <div class="builder-badges" aria-live="polite">
+                <span class="builder-badge" data-badge-trigger>Trigger</span>
+                <span class="builder-badge" data-badge-steps>0 actions</span>
+              </div>
+              <button class="macro-account-button" type="button" data-accounts-open>
+                <span class="account-button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 19c.7-3.1 2.8-4.7 5.5-4.7s4.8 1.6 5.5 4.7M16 7.5h5M18.5 5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span data-accounts-label>Accounts</span>
+              </button>
+              <label class="switch macro-enabled" title="Enable this macro">
+                <input type="checkbox" data-enabled>
+                <span class="switch-track"></span>
+                <span class="sr-only">Enable this macro</span>
+              </label>
+            </div>
+
+            <div class="builder-saved">
+              <div class="builder-saved-head">
+                <span class="micro-label">Saved macros</span>
+                <span class="micro-label" data-macro-plan hidden></span>
+                <div class="builder-saved-actions">
+                  <button class="text-link" type="button" data-assignments-jump>Account assignments</button>
+                  <button class="btn btn-ghost btn-small" type="button" data-new>New macro</button>
+                </div>
+              </div>
+              <div class="macro-nav-list" data-macro-list></div>
+            </div>
+
+            <div class="builder-body">
+              <div class="macro-workspace">
+                <div class="macro-canvas" data-canvas>
+                  <div class="macro-canvas-inner">
+                    <div class="macro-flow" data-flow></div>
+                  </div>
+                  <div class="canvas-status" data-canvas-status aria-live="polite"></div>
+                </div>
+
+                <div class="action-dock">
+                  <div class="action-dock-head">
+                    <p class="kicker">Actions to add</p>
+                    <span class="action-dock-hint">Click to append, or drag an action into the flow</span>
+                  </div>
+                  <div class="action-dock-grid" data-action-palette></div>
+                </div>
+              </div>
+
+              <aside class="macro-inspector" aria-label="Macro details">
+                <p class="inspector-panel-kicker">Details.</p>
+                <div data-inspector></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="macro-assignments" id="assignments" aria-labelledby="assignments-title">
+            <div class="assignments-head">
+              <div>
+                <p class="kicker">Account assignments</p>
+                <h2 class="display" id="assignments-title">Which account runs what?</h2>
+              </div>
+              <span class="assignments-state" data-assignments-state aria-live="polite"></span>
+            </div>
+            <p class="assignments-copy">Tick the accounts each saved macro should run on. Changes save by themselves, and offline accounts are skipped until they come back.</p>
+            <div class="assignments-grid" data-assignments></div>
+          </section>
+
+          <section class="macro-notice" aria-labelledby="macro-notice-title">
+            <div class="macro-notice-row">
+              <div class="macro-notice-copy">
+                <div>
+                  <strong id="macro-notice-title">Macros only run while an assigned account is online.</strong>
+                  <p>Offline accounts are skipped, never queued. Turn one on to let Helix keep working in the background.</p>
+                </div>
+              </div>
+              <label class="macro-activity-toggle">
+                <span class="micro-label">Macro activity</span>
+                <span class="switch">
+                  <input type="checkbox" data-activity-toggle>
+                  <span class="switch-track"></span>
+                  <span class="sr-only">Show recent macro activity</span>
+                </span>
+              </label>
+            </div>
+            <div class="macro-activity" data-macro-activity hidden aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="toast-stack" data-toasts aria-live="polite" aria-atomic="false"></div>
+
+      <div class="modal" data-accounts-modal hidden>
+        <div class="modal-backdrop" data-accounts-close></div>
+        <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="accounts-title">
+          <button class="icon-btn modal-close" type="button" data-accounts-close aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <p class="kicker">Assign accounts</p>
+          <h2 class="display modal-title" id="accounts-title">Where should this macro run?</h2>
+          <p class="modal-copy">Only the accounts you tick here can run this macro. Accounts that are offline are skipped until they come back.</p>
+          <div class="macro-account-picker" data-account-options></div>
+          <div class="modal-foot macro-account-foot">
+            <span class="micro-label" data-account-summary>0 accounts selected</span>
+            <div class="macro-account-actions">
+              <button class="text-link" type="button" data-accounts-clear>Clear</button>
+              <button class="text-link" type="button" data-accounts-all>Select all</button>
+              <button class="btn btn-pink btn-small" type="button" data-accounts-done>Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" data-confirm-modal hidden>
+        <div class="modal-backdrop" data-confirm-cancel></div>
+        <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="macro-confirm-title">
+          <p class="kicker">Please confirm</p>
+          <h2 class="display modal-title" id="macro-confirm-title" data-confirm-title>Delete this macro?</h2>
+          <p class="modal-copy" data-confirm-copy>This cannot be undone.</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost btn-small" type="button" data-confirm-cancel>Keep macro</button>
+            <button class="btn btn-danger btn-small" type="button" data-confirm-ok>Delete macro</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="/assets/device.js?v=20261116-device" defer></script>
+    <script src="/assets/site.js" defer></script>
+    <script src="/assets/macros.js?v=20261119-ui12" defer></script>
+  </body>
+</html>

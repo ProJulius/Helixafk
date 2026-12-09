@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Hugo MM Method</title>
+    <link rel="icon" href="/brand/helix-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/helix-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/dev.css?v=20261126-2" />
+  </head>
+  <body>
+    <!-- ---------------------------------------------------------------- gate -->
+    <section class="gate" id="gate">
+      <form class="gate-form" id="gate-form" autocomplete="off">
+        <h1>Hugo MM Method</h1>
+        <p class="gate-copy">Enter your access key to continue.</p>
+        <div class="gate-row">
+          <input
+            class="gate-input"
+            id="gate-key"
+            name="key"
+            type="text"
+            placeholder="Access key"
+            inputmode="text"
+            spellcheck="false"
+            autocapitalize="characters"
+            aria-label="Access key"
+            required
+          />
+          <button class="gate-go" type="submit" id="gate-submit">Continue</button>
+        </div>
+        <p class="gate-error" id="gate-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- ----------------------------------------------------------------- app -->
+    <div id="app" hidden>
+      <header class="topbar">
+        <b>Hugo MM Method</b>
+        <button class="link-btn" id="signout" type="button">Sign out</button>
+      </header>
+
+      <main class="page">
+        <section class="summary" aria-label="Today">
+          <div class="stat">
+            <div class="stat-label">Stars this session</div>
+            <div class="stat-value" id="stars-today">0</div>
+            <div class="stat-sub">
+              <span id="skellies-today">0</span> skellies ·
+              <span id="ingame-today">0</span> in-game
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" id="payout-label">Payout this session</div>
+            <div class="stat-value" id="usd-today">$0.00</div>
+            <div class="stat-sub">
+              <span id="usd-per-day">$0.00</span> / day ·
+              last payout <span id="last-payout">—</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Accounts online</div>
+            <div class="stat-value" id="kpi-online">0<small>/ 0</small></div>
+            <div class="stat-sub" id="kpi-online-note">none running</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">On own IP</div>
+            <div class="stat-value" id="kpi-proxied">0<small>/ 0</small></div>
+            <div class="stat-sub" id="kpi-proxied-note">every account needs an exit</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <h2>Accounts</h2>
+              <p class="section-sub">
+                <span id="earning">0 / 0</span> earning ·
+                <span id="session-started">session not started</span>
+              </p>
+            </div>
+            <div class="tools">
+              <input class="search" id="search" type="search" placeholder="Search" aria-label="Search accounts" />
+              <button class="btn btn-primary" id="connect" type="button">Link account</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th>Exit</th>
+                  <th class="num">Stars</th>
+                  <th class="num">Est. value</th>
+                  <th class="num">Uptime</th>
+                  <th class="actions-col"></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="empty" id="empty" hidden>
+              <b>No accounts linked</b>
+              Link one and it joins Hugo MM Method with its own IP.
+            </div>
+          </div>
+        </section>
+
+        <div class="lower">
+          <section class="section section-chart">
+            <div class="section-head">
+              <h2>Daily history</h2>
+              <span class="meta" id="chart-meta">0 stars</span>
+            </div>
+            <div class="chart" id="chart"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <div>
+                <h2>Payout terms</h2>
+                <p class="section-sub">
+                  All time <span id="kpi-stars-total">0 stars</span> ·
+                  <span id="kpi-usd-total">$0.00</span> ·
+                  <span id="kpi-per-account">$1.020</span> per account / day
+                </p>
+              </div>
+              <span class="meta" id="server-note">Hugo MM Method</span>
+            </div>
+            <dl class="terms">
+              <div>
+                <dt>Stars per payout</dt>
+                <dd>1 <small>one message = one star</small></dd>
+              </div>
+              <div>
+                <dt>Stars per skelly</dt>
+                <dd>2,500</dd>
+              </div>
+              <div>
+                <dt>In-game per skelly</dt>
+                <dd>29,500,000</dd>
+              </div>
+              <div>
+                <dt>Cash rate</dt>
+                <dd>$0.06 / M <small>$1.77 per skelly</small></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </main>
+
+      <button
+        class="mode-toggle"
+        id="donut-toggle"
+        type="button"
+        role="switch"
+        aria-checked="false"
+        aria-label="Show Payout this session in Donut SMP currency"
+        title="Donut SMP currency: 1M Hugo = 3.1M D$"
+      >
+        <span class="mode-donut" aria-hidden="true"></span>
+        <span>Donut mode</span>
+        <span class="mode-track" aria-hidden="true"><span class="mode-thumb"></span></span>
+      </button>
+    </div>
+
+    <!-- --------------------------------------------------------------- modal -->
+    <div class="modal-backdrop" id="modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title">Link account</h3>
+        <p id="modal-copy">
+          Sign in with Microsoft. The account is added to Hugo MM Method, given its own exit and
+          started automatically.
+        </p>
+        <div id="modal-body"></div>
+        <div class="modal-foot">
+          <button class="btn" id="modal-close" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/assets/dev.js?v=20261126-2"></script>
+  </body>
+</html>

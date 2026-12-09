@@ -1,0 +1,306 @@
+'use strict'
+
+/**
+ * The data behind the dev dashboard page.
+ *
+ * Kept separate from `web/server.js` so the HTTP routes stay small and this
+ * can be unit tested with fake stores.
+ */
+
+const { ECONOMICS, HUGO, parseStarMessage } = require('../dev')
+
+const usd = (stars) => Number(stars || 0) * ECONOMICS.usdPerStar
+
+function round2(value) {
+  return Math.round(Number(value || 0) * 100) / 100
+}
+
+function round4(value) {
+  return Math.round(Number(value || 0) * 10000) / 10000
+}
+
+/**
+ * @param {{store: object, slots: object, egress?: object, stars: object,
+ *          userId: string, now?: function}} options
+ */
+function buildState(options) {
+  const { store, slots, egress, stars, userId } = options
+  const now = options.now || Date.now
+  const id = String(userId)
+  const starView = stars.view(id, now())
+  const accounts = []
+
+  for (const account of store.accounts(id) || []) {
+    const session = slots.accountSession(id, account.authKey)
+    // Read `online` once: `session.state()` consults the same getter, and a
+    // teardown between the two calls used to report online + "queued" at once.
+    const online = !!(session && session.online)
+    const state = session ? (online ? 'online' : session.state()) : 'offline'
+    const settings = typeof store.accountSettings === 'function'
+      ? store.accountSettings(id, account.authKey)
+      : store.settings(id)
+    const proxy = account.proxy || {}
+    const proxyIndex = Number(proxy.egress)
+    const proxyOn =
+      proxy.enabled === true && Number.isInteger(proxyIndex) && !!egress && !!egress.entry(proxyIndex)
+    const entry = proxyOn ? egress.entry(proxyIndex) : null
+    const accountStars = Number(starView.sessionByAccount[account.authKey]) || 0
+    const stats = account.stats || {}
+    const children =
+      !account.parentAuthKey && typeof store.bedrockChildren === 'function'
+        ? store.bedrockChildren(id, account.authKey) || []
+        : []
+    accounts.push({
+      authKey: account.authKey,
+      username: account.username || null,
+      label: account.label || null,
+      edition: settings.edition === 'bedrock' ? 'bedrock' : 'java',
+      parentAuthKey: account.parentAuthKey || null,
+      bedrockChildKey: children.length ? children[0].authKey : null,
+      server: { host: settings.host, port: settings.port, version: settings.version },
+      online,
+      state,
+      desired: !!(session && (session.desired || session.standby)),
+      since: session && session.onlineSince ? Number(session.onlineSince) : null,
+      lastKick: stats.lastKick || null,
+      autostart: account.autostart === true,
+      proxy: {
+        enabled: proxyOn,
+        index: proxyOn ? proxyIndex : null,
+        label: proxyOn ? `Proxy ${proxyIndex + 1}` : null,
+        port: entry ? entry.port : null,
+        ip: proxyOn ? proxy.exitIp || null : null,
+      },
+      starsToday: accountStars,
+      usdToday: round4(usd(accountStars)),
+      skelliesToday: round4(accountStars / ECONOMICS.starsPerSkelly),
+      /** what this account is making per day while it keeps running */
+      usdPerDay: account.proxy && account.proxy.enabled ? ECONOMICS.usdPerAccountDay : 0,
+    })
+  }
+
+  const online = accounts.filter((account) => account.online)
+  const proxied = accounts.filter((account) => account.proxy.enabled)
+  const starsToday = Number(starView.sessionStars) || 0
+  const starsTotal = Number(starView.starsTotal) || 0
+  const paying = online.filter((account) => account.proxy.enabled).length
+
+  return {
+    ok: true,
+    user: { id, name: options.name || null },
+    day: starView.day,
+    session: {
+      startedAt: starView.sessionStartedAt || null,
+      active: !!starView.sessionStartedAt,
+      lastLine: starView.lastLine || null,
+      recent: starView.recent || [],
+    },
+    economics: { ...ECONOMICS },
+    server: { ...HUGO },
+    history:
+      typeof stars.history === 'function'
+        ? stars.history(id, 7, now())
+        : [{ day: starView.day, stars: starView.starsToday }],
+    limits: {
+      accounts: Number(store.allowedAccounts ? store.allowedAccounts(id) : 0) || null,
+      slotsInUse: typeof slots.onlineCount === 'function' ? slots.onlineCount() : null,
+      maxSlots: Number(slots.maxSlots) || null,
+    },
+    accounts,
+    totals: {
+      accounts: accounts.length,
+      online: online.length,
+      proxied: proxied.length,
+      /** accounts that are both online and on their own exit right now */
+      earning: paying,
+      starsToday,
+      starsTotal,
+      skelliesToday: round4(starsToday / ECONOMICS.starsPerSkelly),
+      skelliesTotal: round4(starsTotal / ECONOMICS.starsPerSkelly),
+      ingameToday: Math.round(starsToday * ECONOMICS.ingamePerStar),
+      ingameTotal: Math.round(starsTotal * ECONOMICS.ingamePerStar),
+      usdToday: round4(usd(starsToday)),
+      usdTotal: round4(usd(starsTotal)),
+      /** what the currently earning accounts make in a full day */
+      usdPerDay: round4(paying * ECONOMICS.usdPerAccountDay),
+      starsPerMinute: paying * ECONOMICS.starsPerMinute,
+    },
+  }
+}
+
+/**
+ * Everything a freshly linked dev account needs: Hugo SMP, its own exit, and
+ * the account running.
+ */
+async function prepareAccount(options) {
+  const { store, slots, proxies, stars, userId, authKey } = options
+  const id = String(userId)
+  let settings = null
+  try {
+    settings = store.setAccountSettings(id, authKey, HUGO)
+  } catch (err) {
+    settings = null
+  }
+  const proxy = await proxies.ensure(id, authKey)
+  let started = false
+  if (proxy.ok) {
+    beginSessionIfIdle({ store, slots, stars, userId: id, authKey })
+    try {
+      const result = slots.startAccount(id, authKey)
+      started = !!(result && result.ok)
+    } catch (_) {
+      started = false
+    }
+  }
+  return { settings, proxy, started }
+}
+
+/** true when this account has a session that is running or trying to run. */
+function accountRunning(slots, userId, authKey) {
+  if (!slots || typeof slots.accountSession !== 'function') return false
+  const session = slots.accountSession(String(userId), authKey)
+  return !!(session && (session.online || session.connecting || session.desired))
+}
+
+/**
+ * Start a new shard session when the first account is started after a stop.
+ *
+ * Restarting one account while the rest keep running is a reconnect, not a new
+ * session, so it must not wipe the counters. Starting the farm from idle is a
+ * new session and begins at zero.
+ *
+ * @returns {boolean} true when a new session was started
+ */
+function beginSessionIfIdle(options) {
+  const { store, slots, stars, userId, authKey } = options
+  if (!stars) return false
+  const id = String(userId)
+  if (authKey && accountRunning(slots, id, authKey)) return false
+  for (const account of store.accounts(id) || []) {
+    if (authKey && account.authKey === authKey) continue
+    if (accountRunning(slots, id, account.authKey)) return false
+  }
+  stars.startSession(id)
+  return true
+}
+
+/**
+ * End the session when the last account stops, so the next start shows zero.
+ * @returns {boolean} true when the session was ended
+ */
+function endSessionIfIdle(options) {
+  const { store, slots, stars, userId, authKey } = options
+  if (!stars) return false
+  const id = String(userId)
+  for (const account of store.accounts(id) || []) {
+    if (authKey && account.authKey === authKey) continue
+    if (accountRunning(slots, id, account.authKey)) return false
+  }
+  stars.endSession(id)
+  return true
+}
+
+/**
+ * Wire the dev-only account behaviour onto the slot events.
+ *
+ * Two things differ from a customer account, and both belong on the slot
+ * events so they also happen after a restart or a reconnect:
+ *
+ *  - `/afk` is typed one second after every join; that command is what makes
+ *    Hugo move the account to the AFK area and start paying it.
+ *  - The payout line the server sends (`[HugoSMP] You received`) is the shard
+ *    ledger, so the totals follow the server instead of a local guess.
+ *
+ * @param {{slots: object, devAccess: object, devStars: object,
+ *          afkDelayMs?: number, setTimeout?: function}} options
+ * @returns {{detach: function}}
+ */
+function attachDevSlots(options) {
+  const { slots, devAccess, devStars } = options
+  const delay =
+    options.afkDelayMs === undefined ? 1000 : Math.max(0, Number(options.afkDelayMs) || 0)
+  const schedule = options.setTimeout || setTimeout
+  if (!slots || typeof slots.on !== 'function') return { detach() {} }
+
+  const onOnline = ({ userId, authKey }) => {
+    if (!devAccess.identityById(userId)) return
+    const timer = schedule(() => {
+      const session = slots.accountSession(String(userId), authKey)
+      if (!session || !session.online) return
+      try {
+        session.sendChat('/afk')
+        if (typeof devStars.note === 'function') devStars.note(userId, authKey, '→ /afk')
+      } catch (_) {
+        /* the connection dropped between the check and the send */
+      }
+    }, delay)
+    if (timer && typeof timer.unref === 'function') timer.unref()
+  }
+
+  const onChat = ({ userId, authKey, text }) => {
+    if (!devAccess.identityById(userId)) return
+    // Keep the last payout-looking line so the dashboard can show that the bot
+    // really is seeing the server's message.
+    devStars.observe(userId, authKey, text)
+    const stars = parseStarMessage(text)
+    if (!stars) return
+    devStars.credit(userId, authKey, stars)
+  }
+
+  slots.on('online', onOnline)
+  slots.on('chat', onChat)
+  return {
+    detach() {
+      const off = slots.off || slots.removeListener
+      if (typeof off !== 'function') return
+      off.call(slots, 'online', onOnline)
+      off.call(slots, 'chat', onChat)
+    },
+  }
+}
+
+/**
+ * Route every dev account and bring back the ones that were running before.
+ *
+ * A dev account is not allowed to connect without its own exit, so after a
+ * restart the slot manager refuses any account whose saved exit is gone. This
+ * gives each account an exit again (claiming or growing the pool) and then
+ * starts the accounts that were running before the restart.
+ *
+ * @param {{store: object, slots: object, proxies: object, ids: Array<string>}} options
+ * @returns {Promise<Array<{id: string, routed: Array, started: Array}>>}
+ */
+async function routeDevAccounts(options) {
+  const { store, slots, proxies } = options
+  const ids = (options.ids || []).map(String)
+  const done = []
+  for (const id of ids) {
+    let routed = []
+    try {
+      routed = await proxies.ensureAll(id)
+    } catch (_) {
+      routed = []
+    }
+    const started = []
+    for (const account of store.accounts(id) || []) {
+      if (!account.autostart) continue
+      const session = slots.accountSession(id, account.authKey)
+      if (session && (session.online || session.connecting)) continue
+      const result = slots.startAccount(id, account.authKey)
+      if (result && result.ok) started.push(account.authKey)
+    }
+    done.push({ id, routed, started })
+  }
+  return done
+}
+
+module.exports = {
+  buildState,
+  prepareAccount,
+  attachDevSlots,
+  routeDevAccounts,
+  beginSessionIfIdle,
+  endSessionIfIdle,
+  round2,
+  round4,
+}

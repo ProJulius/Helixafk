@@ -1,36 +1,33 @@
 {
-  "name": "helix-afk-website",
-  "type": "module",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Official Helix AFK marketing and documentation website.",
-  "packageManager": "pnpm@12.18.0",
-  "engines": {
-    "node": ">=22.23.4"
-  },
+  "name": "minecraft-afk-bot",
+  "version": "1.0.0",
+  "description": "AFK bot for donutsmp.net using Mineflayer and Prismarine Auth",
+  "main": "index.js",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/check-build.mjs",
-    "preview": "astro preview",
-    "check": "astro check",
-    "brand": "node scripts/make-brand-assets.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "start": "node index.js",
+    "test": "node alerts.test.js && node balance.test.js && node kick.test.js && node duration.test.js && node keys.test.js && node plans.test.js && node accounts.test.js && node admin.test.js && node revoke-once.test.js && node owners.test.js && node sessions.test.js && node store.test.js && node style.test.js && node network.test.js && node connect-queue.test.js && node fast-splitter.test.js && node row-menu.test.js && node mc.test.js && node bedrock.test.js && node egress.test.js && node macros.test.js && node custom-macros.test.js && node panel.test.js && node commands.test.js && node tunnel.test.js && node urlsync.test.js && node cashout.test.js && node auth.test.js && node web.test.js && node dev.test.js && node bulk-link.test.js"
   },
+  "keywords": [
+    "minecraft",
+    "bot",
+    "afk",
+    "mineflayer",
+    "prismarine-auth"
+  ],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "@astrojs/mdx": "^8.1.5",
-    "@fontsource/cascadia-code": "^5.3.0",
-    "@fontsource/dm-sans": "^5.3.0",
-    "@fontsource/dm-serif-display": "^5.3.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.12",
-    "tailwindcss": "^4.3.5"
+    "bedrock-protocol": "3.59.0",
+    "discord.js": "^14.27.0",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-auth": "^3.1.1",
+    "ws": "^8.22.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
-    "sharp": "^0.35.5",
-    "typescript": "^5.9.3"
+    "playwright-core": "^1.65.2"
   }
 }

@@ -1,0 +1,175 @@
+'use strict'
+
+const crypto = require('crypto')
+const fs = require('fs')
+const path = require('path')
+const { Authflow, Titles } = require('prismarine-auth')
+const { exec } = require('child_process')
+const config = require('./config')
+
+/**
+ * Microsoft sign-in for a minecraft account.
+ *
+ * Flow notes (both were real failures before):
+ *  - `live` returns 403 Forbidden on the xbox title-token step for the
+ *    MinecraftJava client id. `sisu` is the flow documented for it.
+ *  - deviceType must be 'Win32'; 'Windows' gives a 400 Bad Request.
+ *
+ * every discord user gets their own cache key, so prismarine-auth keeps one
+ * token file per account instead of all slots fighting over `.auth_cache/mc_bot`.
+ */
+
+/** cache key prismarine-auth uses for one account. */
+function cacheKey(user) {
+  const raw = String(user || config.AUTH_USER).trim() || config.AUTH_USER
+  // keep it filename safe - prismarine-auth turns the key into a file name
+  return raw.replace(/[^A-Za-z0-9_.-]/g, '_').slice(0, 80)
+}
+
+/**
+ * prismarine-auth 3.x does not name cache files after the key itself. It hashes
+ * the key with sha1 and stores one file per token type:
+ *
+ *   <cacheDir>/<sha1(key).slice(0, 6)>_<name>-cache.json
+ *
+ * so `<key>.json` never existed and clearCache() silently deleted nothing.
+ */
+const CACHE_NAMES = ['msal', 'live', 'sisu', 'xbl', 'bed', 'mca', 'mcs', 'pfb']
+
+function cacheHash(user) {
+  const key = cacheKey(user)
+  return crypto.createHash('sha1').update(key, 'binary').digest('hex').slice(0, 6)
+}
+
+function cacheFiles(user) {
+  const dir = config.AUTH_CACHE_DIR
+  const key = cacheKey(user)
+  const hash = cacheHash(user)
+  const files = [
+    // modern prismarine-auth layout
+    ...CACHE_NAMES.map((name) => path.join(dir, `${hash}_${name}-cache.json`)),
+    // older builds / hand-made files
+    path.join(dir, `${key}.json`),
+    path.join(dir, key),
+  ]
+  return { dir, key, hash, files }
+}
+
+/** true when this cache key already holds a microsoft sign-in. */
+function hasCache(user) {
+  const { files } = cacheFiles(user)
+  return files.some((file) => {
+    try {
+      return fs.statSync(file).size > 0
+    } catch (_) {
+      return false
+    }
+  })
+}
+
+function createAuthFlow({ user, forceRefresh = false, onCode } = {}) {
+  return new Authflow(
+    cacheKey(user),
+    config.AUTH_CACHE_DIR,
+    {
+      flow: 'sisu',
+      authTitle: Titles.MinecraftJava,
+      deviceType: 'Win32',
+      forceRefresh,
+    },
+    onCode
+  )
+}
+
+/** try to open a url in the host's default browser. */
+function openBrowser(url) {
+  const cmds =
+    process.platform === 'win32'
+      ? [`cmd /c start "" "${url}"`, `start "" "${url}"`]
+      : process.platform === 'darwin'
+        ? [`open "${url}"`]
+        : [`xdg-open "${url}"`];
+
+  const next = (i) => {
+    if (i >= cmds.length) return;
+    exec(cmds[i], () => next(i + 1));
+  };
+  next(0);
+}
+
+/**
+ * Authenticate and return the minecraft profile.
+ *
+ * @param {object}  [opts]
+ * @param {string}  [opts.user]         cache key - one per discord user
+ * @param {boolean} [opts.forceRefresh] discard cached tokens and sign in again
+ * @param {function}[opts.onCode]       called with {user_code, verification_uri}
+ * @param {boolean} [opts.openBrowser]  open the sign-in page on the host
+ * @returns {Promise<{username: string, uuid: string, accessToken: string}>}
+ */
+async function authenticate(opts = {}) {
+  const {
+    user,
+    forceRefresh = false,
+    onCode,
+    openBrowser: shouldOpen = config.AUTO_OPEN_BROWSER,
+  } = opts
+
+  const flow = createAuthFlow({
+    user,
+    forceRefresh,
+    onCode: (response) => {
+      if (onCode) {
+        try {
+          onCode(response)
+        } catch (_) { /* a broken callback must not kill the login */ }
+      }
+      if (shouldOpen) {
+        try {
+          openBrowser(`http://microsoft.com/link?otc=${response.user_code}`)
+        } catch (_) { /* headless hosts */ }
+      }
+    },
+  })
+
+  // fetchProfile is required - without it the profile object comes back empty.
+  const result = await flow.getMinecraftJavaToken({ fetchProfile: true })
+
+  if (!result || !result.token || !result.profile || !result.profile.name) {
+    throw new Error(
+      'microsoft sign-in worked but no minecraft profile came back - ' +
+        'this account probably does not own Minecraft: Java Edition'
+    )
+  }
+
+  return {
+    username: result.profile.name,
+    uuid: result.profile.id,
+    accessToken: result.token,
+  }
+}
+
+/** forget one account's cached tokens (used by /logout and unlinking). */
+function clearCache(user) {
+  const { files } = cacheFiles(user)
+  let removed = 0
+  for (const target of files) {
+    try {
+      const stat = fs.statSync(target)
+      if (stat.isDirectory()) fs.rmSync(target, { recursive: true, force: true })
+      else fs.unlinkSync(target)
+      removed++
+    } catch (_) { /* not there */ }
+  }
+  return removed
+}
+
+module.exports = {
+  authenticate,
+  createAuthFlow,
+  openBrowser,
+  clearCache,
+  cacheKey,
+  cacheHash,
+  hasCache,
+}

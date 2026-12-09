@@ -1,0 +1,109 @@
+/*
+ * Marketing screenshots.
+ *
+ * Each slot carries a light and a dark capture. Only one is rendered at a time;
+ * the pair swaps with the site theme via html[data-theme], which /scripts/theme.js
+ * sets before first paint. Kept as real CSS so the strict CSP (style-src 'self')
+ * never needs 'unsafe-inline'.
+ */
+
+.site-shot {
+  display: block;
+  width: 100%;
+}
+.site-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.site-shot .shot-dark {
+  display: none;
+}
+html[data-theme="dark"] .site-shot .shot-light {
+  display: none;
+}
+html[data-theme="dark"] .site-shot .shot-dark {
+  display: block;
+}
+
+/* Hero: the whole dashboard at its natural portrait ratio, never cropped. */
+.site-shot--hero {
+  overflow: hidden;
+  border-radius: 0;
+  background: #35212c;
+  max-width: 591px;
+  margin-inline: auto;
+}
+.site-shot--hero img {
+  border-radius: 0;
+}
+
+/* Feature cards: a thin pink mat keeps the screenshot off the card edges. */
+.site-shot--card {
+  width: 100%;
+  margin-top: 24px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.site-shot--card img {
+  border-radius: 6px;
+}
+@media (min-width: 1024px) {
+  .site-shot--card {
+    margin-top: 28px;
+    padding: 10px;
+  }
+}
+
+/* Cards follow their screenshot's aspect ratio instead of a fixed height. */
+.site-cards-grid {
+  align-items: start;
+}
+
+/* How it works: fixed frames, whole image visible inside. */
+.site-shot--step {
+  height: 220px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.site-shot--step img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 1023px) {
+  .site-shot--step {
+    height: 190px;
+  }
+}
+
+/* Split panel: the builder capture fills its column. */
+.site-shot--split {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel);
+}
+.site-shot--split img {
+  border-radius: 16px;
+}
+
+/* Widen the capture column once there is room, so it matches the copy height. */
+@media (min-width: 1200px) {
+  .site-split-grid {
+    grid-template-columns: minmax(0, 1fr) 536px;
+  }
+}
+@media (min-width: 1400px) {
+  .site-split-grid {
+    grid-template-columns: minmax(0, 1fr) 680px;
+  }
+}

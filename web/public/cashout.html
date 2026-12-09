@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Auto cashout — Hugo MM Method</title>
+    <link rel="icon" href="/brand/helix-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/helix-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/dev.css?v=20261129-2" />
+  </head>
+  <body>
+    <section class="gate" id="gate">
+      <div class="gate-form">
+        <h1>Auto cashout</h1>
+        <p class="gate-copy" id="gate-copy">Checking your farm session…</p>
+        <p class="gate-error" id="gate-error" role="alert"></p>
+        <p>
+          <a class="btn btn-primary btn-lg" id="gate-link" href="/dev" hidden>Open farm dashboard</a>
+        </p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a class="back-link" href="/dev">← Farm</a>
+          <b>Auto cashout</b>
+        </div>
+        <div class="topbar-actions">
+          <button class="link-btn" id="signout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main class="page cashout-page">
+        <section class="cashout-hero">
+          <h1>Cash out every account</h1>
+          <p>
+            Each saved account leaves AFK, buys skeleton spawners with its stars,
+            then sends a teleport request to your main account. Accept the requests
+            on your main and kill the accounts. After they respawn, each bot types
+            <code>/afk</code> again. If the main name is one of your farm accounts,
+            cashout stops it so you can sign in, then rejoins it after the others
+            are back in AFK.
+          </p>
+        </section>
+
+        <section class="cashout-panel">
+          <form class="cashout-main-form" id="main-form" autocomplete="off">
+            <label for="main-username">Main account username</label>
+            <div class="cashout-main-row">
+              <input
+                class="field"
+                id="main-username"
+                name="mainUsername"
+                type="text"
+                placeholder="Your main Minecraft name"
+                maxlength="16"
+                spellcheck="false"
+                autocapitalize="off"
+                aria-describedby="main-hint"
+              />
+              <button class="btn" id="save-main" type="submit">Save</button>
+            </div>
+            <p class="hint" id="main-hint">
+              Saved once and reused as the <code>/tpa</code> destination. If it is one of your farm accounts, cashout stops it for you and restarts it afterwards. You can change it later.
+            </p>
+          </form>
+
+          <div class="cashout-controls">
+            <button class="btn btn-primary btn-lg" id="start-cashout" type="button" disabled>
+              Start cashout
+            </button>
+            <button class="btn btn-danger btn-lg" id="stop-cashout" type="button" disabled>
+              Stop
+            </button>
+            <span class="cashout-status" id="cashout-status">Loading…</span>
+          </div>
+          <p class="cashout-note" id="cashout-note" role="alert"></p>
+        </section>
+
+        <section class="cashout-summary" aria-label="Cashout progress">
+          <div class="cashout-stat">
+            <span>Accounts</span>
+            <b id="sum-accounts">0</b>
+          </div>
+          <div class="cashout-stat">
+            <span>Skellies bought</span>
+            <b id="sum-purchases">0</b>
+          </div>
+          <div class="cashout-stat">
+            <span>Waiting at main</span>
+            <b id="sum-waiting">0</b>
+          </div>
+          <div class="cashout-stat">
+            <span>Back in AFK</span>
+            <b id="sum-done">0</b>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <h2>Accounts</h2>
+              <p class="section-sub" id="cashout-sub">No cashout running.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th class="num">Skellies</th>
+                  <th class="num">Stars spent</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="cashout-rows"></tbody>
+            </table>
+            <div class="empty" id="cashout-empty">
+              <b>No accounts linked</b>
+              Link accounts on the farm page first.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/cashout.js?v=20261129-3"></script>
+  </body>
+</html>

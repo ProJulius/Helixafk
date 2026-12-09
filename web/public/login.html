@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in — Helix AFK</title>
+    <meta name="description" content="Sign in to Helix AFK with your username and password. Redeem your license key inside the dashboard.">
+    <meta name="theme-color" content="#FFF9F6">
+    <meta name="color-scheme" content="light dark">
+    <script src="/scripts/theme.js"></script>
+    <link rel="icon" href="/brand/helix-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/helix-180.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/_astro/Footer.B4ZyRtfS.css">
+    <link rel="stylesheet" href="/_astro/login.css?v=20261118-ui8">
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="auth-site">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="auth-top">
+      <div class="auth-wrap auth-top-inner">
+        <a class="auth-brand" href="/" aria-label="Helix AFK home">
+          <img src="/brand/helix-logo.png" alt="" width="32" height="32">
+          <span>Helix AFK</span>
+        </a>
+        <nav class="auth-top-links" aria-label="Main">
+          <a href="/features">Features</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/faq">FAQ</a>
+          <a href="/docs">Documentation</a>
+        </nav>
+        <a class="auth-home" href="/">Back to home</a>
+      </div>
+    </header>
+
+    <main class="auth-main" id="main">
+      <div class="auth-wrap auth-grid">
+        <section class="auth-story">
+          <p class="auth-kicker">Your Helix, connected</p>
+          <h1>Take a break.<br><em>Stay in game.</em></h1>
+          <p class="auth-copy">
+            Your AFK session, your accounts and your settings in one dashboard.
+            Your PC stays off. Helix stays online.
+          </p>
+
+          <ul class="auth-points">
+            <li>
+              <span class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>
+                <strong>One account, remembered</strong>
+                <small>Sign in once and this browser stays signed in.</small>
+              </span>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5.1 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.1 2.1 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>
+                <strong>Redeem your key inside</strong>
+                <small>Your dashboard stays blank until you redeem a valid license key.</small>
+              </span>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4a15 15 0 0 1 0 16M12 4a15 15 0 0 0 0 16" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+              <span>
+                <strong>Every session, in reach</strong>
+                <small>Start, stop, read stats and change macros from anywhere.</small>
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="auth-card-wrap" aria-labelledby="signin-title">
+          <div class="auth-card">
+            <p class="auth-kicker">Sign in</p>
+            <h2 class="auth-title" id="signin-title" data-auth-title>Welcome back.</h2>
+            <p class="auth-sub" data-auth-sub>Sign in with your username and password. Your browser is remembered, so you stay signed in.</p>
+
+            <form data-login-form novalidate>
+              <label class="auth-field">
+                <span class="auth-label">Username</span>
+                <input class="auth-input" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="yourname" required data-username-input>
+              </label>
+              <label class="auth-field">
+                <span class="auth-label">Password</span>
+                <input class="auth-input" type="password" name="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Your password" required data-password-input>
+              </label>
+              <p class="auth-hint" data-password-hint hidden>Use at least 8 characters.</p>
+
+              <p class="auth-error" role="alert" data-login-error hidden></p>
+
+              <button class="auth-submit" type="submit" data-login-submit>
+                <span data-submit-label>Sign in</span>
+                <span class="auth-spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <p class="auth-switch">
+              <span data-switch-copy>New here?</span>
+              <button type="button" class="auth-link" data-mode-toggle>Create an account</button>
+            </p>
+
+            <div class="auth-divider"><span>Need a license key?</span></div>
+            <p class="auth-help">Sign in first, then redeem your key inside the dashboard. Everything stays locked and blank until a valid key is redeemed.</p>
+            <a class="auth-discord" href="https://discord.gg/hx57AhZyrB">Join the Helix Discord →</a>
+
+            <p class="auth-security">Your password is stored only as a salted hash. This page never asks for your Microsoft password.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="auth-footer">
+      <div class="auth-wrap auth-footer-inner">
+        <span>© <span data-year>2026</span> Helix AFK</span>
+        <nav aria-label="Legal">
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/status">Status</a>
+          <a href="/docs">Docs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/app-config.js" defer></script>
+    <script src="/assets/device.js?v=20261116-device" defer></script>
+    <script src="/assets/site.js" defer></script>
+    <script src="/assets/login.js?v=20261117-ui3" defer></script>
+  </body>
+</html>

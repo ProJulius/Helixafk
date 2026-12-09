@@ -1,0 +1,16 @@
+/*
+ * Layout guards for the marketing shell.
+ *
+ * The exported build carries fluid grids (pixel tracks only from 1440px up),
+ * so the earlier column overrides are no longer needed. The remaining guard is
+ * the narrow-phone header: with light/dark and the menu button, the Dashboard
+ * shortcut does not fit next to the brand below 400px, so it moves into the
+ * mobile menu at that size. Kept as real CSS so the strict CSP
+ * (style-src 'self') never needs 'unsafe-inline'.
+ */
+
+@media (max-width: 400px) {
+  [data-nav-row] > div:last-child > a[href="/dashboard"] {
+    display: none;
+  }
+}

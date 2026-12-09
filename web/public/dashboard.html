@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Helix AFK</title>
+    <meta name="description" content="Your Helix AFK dashboard: accounts, sessions, macros and settings in one place.">
+    <meta name="theme-color" content="#FFF9F6">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="/brand/helix-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/helix-180.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="/scripts/view.js?v=20261118-ui11"></script>
+    <script src="/scripts/theme.js"></script>
+    <link rel="stylesheet" href="/assets/helix.css?v=20261118-ui5">
+    <link rel="stylesheet" href="/_astro/dashboard.css?v=20261121-lock1">
+  </head>
+  <body class="site-page dash-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="app-header" data-header>
+      <div class="app-header-inner">
+        <a class="app-brand" href="/" aria-label="Helix AFK home">
+          <img class="app-brand-mark" src="/brand/helix-logo.png" alt="" width="30" height="30" decoding="async">
+          <span class="app-brand-word">Helix AFK</span>
+        </a>
+
+        <nav class="app-nav" aria-label="Dashboard">
+          <a href="/dashboard" data-nav="overview">Overview</a>
+          <a href="/accounts" data-nav="accounts">Accounts</a>
+          <a href="/proxies" data-nav="proxies">Proxies</a>
+          <a href="/activity" data-nav="activity">Activity</a>
+          <a href="/dashboard/macros" data-nav="macros">Macros</a>
+        </nav>
+
+        <div class="app-header-meta">
+          <button class="key-chip" type="button" data-key-chip data-open-license hidden></button>
+          <button class="access-pill" type="button" data-access-pill data-open-license aria-haspopup="dialog" title="View your access">Active</button>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8 8.6 8.6 0 1 0 20.2 14.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <a class="app-avatar" href="/accounts" data-avatar aria-label="Account settings">H</a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
+            <span class="sr-only">Open navigation</span>
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-mobile-nav hidden>
+        <a href="/dashboard" data-nav="overview">Overview</a>
+        <a href="/accounts" data-nav="accounts">Accounts</a>
+        <a href="/proxies" data-nav="proxies">Proxies</a>
+        <a href="/activity" data-nav="activity">Activity</a>
+        <a href="/dashboard/macros" data-nav="macros">Macros</a>
+        <a href="/features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+        <a href="/docs">Documentation</a>
+        <button class="mobile-signout" type="button" data-logout>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="app-main" id="main">
+      <section class="dash-loading" data-loading aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        <p>Loading your Helix dashboard...</p>
+      </section>
+
+      <section class="dash-locked" data-locked hidden aria-labelledby="locked-title">
+        <div class="locked-card reveal">
+          <p class="kicker">Your Helix, connected</p>
+          <h1 class="display locked-title" id="locked-title">Redeem your <em>license key.</em></h1>
+          <p class="section-copy">Your dashboard is locked until you redeem a valid license key. Enter it below to unlock every feature.</p>
+          <p class="locked-user" data-locked-user></p>
+
+          <form class="redeem-form" data-redeem-form novalidate>
+            <label class="field">
+              <span class="field-label">License key</span>
+              <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="8.2" cy="15.8" r="3.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.8 13.2 7.7-7.7m-2.7 0 2.4 2.4m-5 0 2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <input class="input key-input" type="text" name="key" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="3AB3-481A-F840-18AA" required data-redeem-input>
+              </span>
+            </label>
+            <p class="field-hint">Codes are not case-sensitive. Dashes are optional.</p>
+
+            <p class="form-error" role="alert" data-redeem-error hidden></p>
+
+            <button class="btn btn-pink btn-block" type="submit" data-redeem-submit>
+              <span class="btn-label">Redeem key</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="locked-foot">
+            <p class="auth-security"><span class="dot-live" aria-hidden="true"></span>Your key is stored by Helix only.</p>
+            <button class="btn btn-ghost btn-small" type="button" data-logout>Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="app-body" data-app hidden>
+        <!-- Overview ------------------------------------------------------->
+        <section class="view" data-view-panel="overview" aria-labelledby="overview-title">
+          <div class="page-head">
+            <div class="page-head-copy">
+              <p class="kicker">Your Helix</p>
+              <h1 class="display page-title" id="overview-title">Your Helix. <em>All in one place.</em></h1>
+              <p class="page-copy">Manage your AFK sessions and accounts here.</p>
+            </div>
+            <div class="page-actions">
+              <a class="text-link page-link" href="/docs">Docs <span aria-hidden="true">&#8599;</span></a>
+              <button class="btn btn-pink" type="button" data-link-account>
+                <span class="btn-plus" aria-hidden="true">+</span> Connect account
+              </button>
+            </div>
+          </div>
+
+          <div class="notice" data-access-banner hidden>
+            <span class="notice-icon" aria-hidden="true">!</span>
+            <div><strong data-access-title>Your access is inactive.</strong><p data-access-copy></p></div>
+            <a class="text-link" data-discord-link href="https://discord.gg/" target="_blank" rel="noreferrer">Open Discord <span aria-hidden="true">-&gt;</span></a>
+          </div>
+
+          <section class="stat-strip" aria-label="Account summary">
+            <div class="stat">
+              <span class="stat-label">Accounts connected</span>
+              <strong class="stat-value" data-stat-accounts>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Online now</span>
+              <strong class="stat-value"><span data-stat-online>0</span><small> out of <span data-stat-accounts-total>0</span></small></strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Current session</span>
+              <strong class="stat-value" data-stat-session>--</strong>
+            </div>
+            <div class="stat-actions">
+              <button class="btn btn-dark btn-small" type="button" data-start-all>
+                <span class="btn-play" aria-hidden="true">&#9654;</span> Start all
+              </button>
+              <button class="btn btn-cream btn-small" type="button" data-stop-all>
+                <span class="btn-stop" aria-hidden="true">&#9632;</span> Stop all
+              </button>
+            </div>
+          </section>
+
+          <div class="overview-grid">
+            <section class="panel map-card" data-proxy-graph hidden aria-labelledby="proxy-graph-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="display panel-title" id="proxy-graph-title">Connection map.</h2>
+                  <p class="panel-copy">Each account connects through Direct or one of your proxies.</p>
+                </div>
+                <span class="map-hint" data-proxy-hint>Pick a proxy, then an account.</span>
+              </div>
+              <div class="proxy-graph" data-proxy-graph-body>
+                <svg class="proxy-lines" data-proxy-lines aria-hidden="true" preserveAspectRatio="none"></svg>
+                <svg class="proxy-lines proxy-drag-lines" data-proxy-drag-lines aria-hidden="true" preserveAspectRatio="none"></svg>
+                <div class="proxy-node-row" data-proxy-nodes></div>
+                <div class="proxy-graph-accounts" data-proxy-accounts></div>
+              </div>
+            </section>
+
+            <aside class="panel quick-card" aria-labelledby="quick-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="display panel-title" id="quick-title">Quick actions.</h2>
+                  <p class="panel-copy">Short cuts</p>
+                </div>
+              </div>
+
+              <div class="quick-list">
+                <div class="quick-row">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m8 12 2.4 2.4L16 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div class="quick-copy">
+                    <strong>Auto sell</strong>
+                    <span>Sells loot the moment it drops</span>
+                  </div>
+                  <label class="switch switch-small">
+                    <input type="checkbox" data-quick-autosell>
+                    <span class="switch-track"></span>
+                    <span class="sr-only">Toggle Auto sell for the selected account</span>
+                  </label>
+                </div>
+
+                <button class="quick-row" type="button" data-open-console>
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m7 10 2.4 2.2L7 14.4M12 15h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div class="quick-copy">
+                    <strong>Console</strong>
+                    <span>View live output and run commands</span>
+                  </div>
+                  <span class="quick-chevron" aria-hidden="true">&#8250;</span>
+                </button>
+
+                <button class="quick-row" type="button" data-open-alerts>
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  </span>
+                  <div class="quick-copy">
+                    <strong>Discord alerts</strong>
+                    <span>Connect webhooks</span>
+                  </div>
+                  <span class="quick-chevron" aria-hidden="true">&#8250;</span>
+                </button>
+
+                <a class="quick-row" href="/accounts" data-quick-settings>
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3.8v2.1M12 18.1v2.1M20.2 12h-2.1M5.9 12H3.8M17.8 6.2l-1.5 1.5M7.7 16.3l-1.5 1.5M17.8 17.8l-1.5-1.5M7.7 7.7 6.2 6.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  </span>
+                  <div class="quick-copy">
+                    <strong>Account settings</strong>
+                    <span>Names, servers and macros</span>
+                  </div>
+                  <span class="quick-chevron" aria-hidden="true">&#8250;</span>
+                </a>
+
+                <button class="quick-row" type="button" data-open-license>
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="8.2" cy="15.8" r="3.7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m10.8 13.2 7.7-7.7m-2.7 0 2.4 2.4m-5 0 2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  </span>
+                  <div class="quick-copy">
+                    <strong>Your license</strong>
+                    <span data-license-hint>License active</span>
+                  </div>
+                  <span class="quick-chevron" aria-hidden="true">&#8250;</span>
+                </button>
+              </div>
+
+              <div class="quick-foot">
+                <button class="text-link" type="button" data-logout>Sign out</button>
+                <a class="text-link" data-discord-link href="https://discord.gg/" target="_blank" rel="noreferrer">Need help? Discord</a>
+              </div>
+            </aside>
+          </div>
+
+          <section class="list-section" aria-labelledby="accounts-title">
+            <div class="section-head">
+              <div>
+                <h2 class="display section-title" id="accounts-title">Your AFK accounts.</h2>
+                <p class="section-copy">Manage where you're online, from here.</p>
+              </div>
+              <div class="section-actions">
+                <span class="count-pill" data-connected-pill>0 connected</span>
+                <button class="btn btn-pink btn-small" type="button" data-link-account>
+                  <span class="btn-plus" aria-hidden="true">+</span> Connect account
+                </button>
+              </div>
+            </div>
+
+            <div class="account-table" data-account-list></div>
+            <div class="empty-state" data-empty hidden>
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg>
+              </span>
+              <h3>No account connected yet.</h3>
+              <p>Connect the Minecraft account you want Helix to keep online. You can add up to your license limit.</p>
+              <button class="btn btn-pink btn-small" type="button" data-link-account>Connect your first account</button>
+            </div>
+            <button class="account-add-row" type="button" data-link-account><span aria-hidden="true">+</span> Connect another account</button>
+          </section>
+        </section>
+
+        <!-- Accounts ------------------------------------------------------->
+        <section class="view" data-view-panel="accounts" aria-labelledby="accounts-page-title">
+          <div class="page-head">
+            <div class="page-head-copy">
+              <p class="kicker">Your accounts</p>
+              <h1 class="display page-title" id="accounts-page-title">Every account. <em>One dashboard.</em></h1>
+              <p class="page-copy">Link Minecraft accounts, give each one a route, and keep every session in sight.</p>
+            </div>
+            <div class="page-actions">
+              <button class="text-link page-link" type="button" data-focus-settings>Account settings <span aria-hidden="true">&#8599;</span></button>
+              <button class="btn btn-pink" type="button" data-link-account>
+                <span class="btn-plus" aria-hidden="true">+</span> Connect account
+              </button>
+            </div>
+          </div>
+
+          <section class="stat-strip" aria-label="Account statistics">
+            <div class="stat">
+              <span class="stat-label">Accounts linked</span>
+              <strong class="stat-value" data-stat-linked>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Online now</span>
+              <strong class="stat-value"><span data-stat-online-accounts>0</span><small> out of <span data-stat-linked-total>0</span></small></strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Total online</span>
+              <strong class="stat-value" data-stat-total-online>--</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Total sessions</span>
+              <strong class="stat-value" data-stat-sessions>0</strong>
+            </div>
+          </section>
+
+          <div class="accounts-columns">
+            <div class="accounts-col accounts-col-main">
+              <section class="panel linked-card" aria-labelledby="linked-title">
+                <div class="panel-head panel-head-wrap">
+                  <div>
+                    <h2 class="display panel-title" id="linked-title">Linked accounts.</h2>
+                    <p class="panel-copy">Presence, route and settings for every account you own.</p>
+                  </div>
+                  <div class="segmented" role="group" aria-label="Filter accounts">
+                    <button class="is-active" type="button" data-account-filter="all">All <span data-filter-count="all">0</span></button>
+                    <button type="button" data-account-filter="online">Online <span data-filter-count="online">0</span></button>
+                    <button type="button" data-account-filter="connecting">Connecting <span data-filter-count="connecting">0</span></button>
+                  </div>
+                </div>
+
+                <div class="account-table accounts-table" data-accounts-table></div>
+                <div class="empty-state empty-inline" data-accounts-empty hidden>
+                  <h3>No account connected yet.</h3>
+                  <p>Connect a Minecraft account to see it here.</p>
+                  <button class="btn btn-pink btn-small" type="button" data-link-account>Connect an account</button>
+                </div>
+                <button class="account-add-row" type="button" data-link-account><span aria-hidden="true">+</span> Connect another account</button>
+              </section>
+
+              <section class="panel capacity-card" aria-labelledby="capacity-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="capacity-title">License capacity.</h2>
+                    <p class="panel-copy" data-capacity-copy>Owner access allows a set number of linked accounts.</p>
+                  </div>
+                  <span class="count-pill count-pill-rose" data-capacity-label>0 / 0 slots</span>
+                </div>
+                <div class="capacity-track" aria-hidden="true"><span class="capacity-fill" data-capacity-fill></span></div>
+                <div class="capacity-foot">
+                  <span data-capacity-online>0 online &middot; 0 connecting</span>
+                  <span data-capacity-free>0 free slots</span>
+                </div>
+              </section>
+
+            <section class="panel alerts-card" id="alerts-card" aria-labelledby="alerts-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="display panel-title" id="alerts-title">Discord alerts.</h2>
+                  <p class="panel-copy">Get a message when something happens</p>
+                </div>
+                <span class="save-state" data-alerts-state hidden>Saved</span>
+              </div>
+
+              <form class="settings-form" data-alerts-form>
+                <label class="field">
+                  <span class="field-label">Discord webhook URL</span>
+                  <input class="input" type="url" name="webhookUrl" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/...">
+                </label>
+
+                <div class="macro-list">
+                  <div class="macro-row">
+                    <div class="macro-copy">
+                      <strong>Joined the server</strong>
+                      <p>Sent when an account connects.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" name="join">
+                      <span class="switch-track"></span>
+                      <span class="sr-only">Toggle join alerts</span>
+                    </label>
+                  </div>
+                  <div class="macro-row">
+                    <div class="macro-copy">
+                      <strong>Left the server</strong>
+                      <p>Sent when an account disconnects.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" name="leave">
+                      <span class="switch-track"></span>
+                      <span class="sr-only">Toggle leave alerts</span>
+                    </label>
+                  </div>
+                  <div class="macro-row">
+                    <div class="macro-copy">
+                      <strong>Kicked</strong>
+                      <p>Sent with the reason the server gave.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" name="kick">
+                      <span class="switch-track"></span>
+                      <span class="sr-only">Toggle kick alerts</span>
+                    </label>
+                  </div>
+                  <div class="macro-row">
+                    <div class="macro-copy">
+                      <strong>Died</strong>
+                      <p>Sent with the death message when the server shares it.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" name="death">
+                      <span class="switch-track"></span>
+                      <span class="sr-only">Toggle death alerts</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-foot">
+                  <p>Paste a channel webhook from Discord: channel settings, integrations, webhooks. Alerts go only to your own channel.</p>
+                  <div class="form-foot-actions">
+                    <button class="text-link" type="button" data-test-alerts>Send test</button>
+                    <button class="btn btn-pink btn-small" type="submit" data-save-alerts>Save alerts</button>
+                  </div>
+                </div>
+              </form>
+            </section>
+            </div>
+
+            <div class="accounts-col accounts-col-side">
+              <aside class="panel settings-panel" aria-labelledby="settings-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="settings-title">Account settings.</h2>
+                    <p class="panel-copy">Applies to <span data-settings-account>your account</span>.</p>
+                  </div>
+                  <span class="save-state" data-save-state hidden>Saved</span>
+                </div>
+
+                <form class="settings-form" data-settings-form>
+                  <label class="field">
+                    <span class="field-label">Display name</span>
+                    <span class="field-meter">
+                      <input class="input" type="text" name="label" maxlength="40" autocomplete="off" placeholder="Primary account" data-label-input>
+                      <span class="field-count" data-label-count>0 / 40</span>
+                    </span>
+                  </label>
+
+                  <div class="field-row">
+                    <label class="field">
+                      <span class="field-label">Edition</span>
+                      <select class="select-control" name="edition">
+                        <option value="java">Java Edition</option>
+                        <option value="bedrock">Bedrock Edition</option>
+                      </select>
+                    </label>
+                    <label class="field" data-bedrock-field hidden>
+                      <span class="field-label">Bedrock sign-in</span>
+                      <select class="select-control" name="bedrockOffline">
+                        <option value="false">Microsoft account</option>
+                        <option value="true">Offline-mode server</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <p class="tiny-note" data-bedrock-note hidden>Bedrock uses UDP and connects directly, so proxy routes do not apply. Most servers listen on port 19132.</p>
+
+                  <div class="field-row">
+                    <label class="field">
+                      <span class="field-label">Server address</span>
+                      <input class="input" type="text" name="host" autocomplete="off" spellcheck="false" placeholder="play.example.net" required>
+                    </label>
+                    <label class="field field-port">
+                      <span class="field-label">Port</span>
+                      <input class="input" type="number" name="port" min="1" max="65535" inputmode="numeric" placeholder="25565" required>
+                    </label>
+                  </div>
+
+                  <div class="field-row">
+                    <label class="field">
+                      <span class="field-label">Minecraft version</span>
+                      <input class="input" type="text" name="version" autocomplete="off" spellcheck="false" placeholder="1.21.11 or auto" required>
+                    </label>
+                    <label class="field">
+                      <span class="field-label">Balance command</span>
+                      <input class="input" type="text" name="balanceCommand" autocomplete="off" spellcheck="false" placeholder="/bal" required>
+                    </label>
+                  </div>
+
+                  <div class="macro-set" data-macros-card hidden>
+                    <div class="macro-set-head">
+                      <span class="field-label">Macro set</span>
+                      <label class="inline-select">
+                        <span class="sr-only">Account the macros apply to</span>
+                        <select class="select-control select-small" data-macro-account></select>
+                      </label>
+                    </div>
+                    <div class="macro-list" data-macro-list></div>
+                    <p class="tiny-note">Runs only while the account is online. <a class="text-link" href="/dashboard/macros">Open macros <span aria-hidden="true">-&gt;</span></a></p>
+                  </div>
+
+                  <div class="settings-links">
+                    <button class="link-row" type="button" data-open-console>Console <span aria-hidden="true">&#8250;</span></button>
+                    <button class="link-row" type="button" data-open-alerts>Discord alerts <span aria-hidden="true">&#8250;</span></button>
+                  </div>
+
+                  <div class="form-foot">
+                    <button class="text-link" type="button" data-reset-settings>Use shared settings</button>
+                    <button class="btn btn-pink btn-small" type="submit" data-save-settings>Save changes</button>
+                  </div>
+                </form>
+              </aside>
+
+              <section class="panel details-card" aria-labelledby="details-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="details-title">Session details.</h2>
+                    <p class="panel-copy">Overview for <span data-details-account>this account</span>.</p>
+                  </div>
+                  <button class="btn btn-cream btn-small" type="button" data-balance>Refresh balance</button>
+                </div>
+                <dl class="detail-list" data-detail-list></dl>
+                <p class="inline-error" data-detail-error hidden></p>
+                <div class="detail-actions">
+                  <button class="btn btn-danger btn-small" type="button" data-unlink>Unlink account</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- Proxies -------------------------------------------------------->
+        <section class="view" data-view-panel="proxies" aria-labelledby="proxies-page-title">
+          <div class="page-head">
+            <div class="page-head-copy">
+              <p class="kicker">Your proxies</p>
+              <h1 class="display page-title" id="proxies-page-title">Your Accounts. <em>Different IP's.</em></h1>
+              <p class="page-copy">Send each account out through Direct or its own private exit, then test the exit IP if you want to.</p>
+            </div>
+            <div class="page-actions" data-owner-proxy-actions hidden>
+              <button class="btn btn-cream" type="button" data-proxy-generate>Generate proxy</button>
+            </div>
+          </div>
+
+          <section class="stat-strip" aria-label="Proxy statistics">
+            <div class="stat">
+              <span class="stat-label">Routes</span>
+              <strong class="stat-value" data-proxy-stat-routes>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">In use</span>
+              <strong class="stat-value"><span data-proxy-stat-inuse>0</span><small> of <span data-proxy-stat-inuse-total>0</span></small></strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Idle</span>
+              <strong class="stat-value" data-proxy-stat-idle>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Proxy on</span>
+              <strong class="stat-value"><span data-proxy-stat-live>0</span><small> out of <span data-proxy-stat-live-total>0</span></small></strong>
+            </div>
+          </section>
+
+          <div class="proxies-grid">
+            <section class="panel proxy-list-card" aria-labelledby="proxy-list-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="display panel-title" id="proxy-list-title">Your proxies.</h2>
+                  <p class="panel-copy">Direct plus every proxy exit, each with its own accounts.</p>
+                </div>
+                <span class="map-hint">Drag to Direct or a proxy</span>
+              </div>
+
+              <div class="proxy-table" data-proxy-list></div>
+              <div class="empty-state empty-inline" data-proxy-empty hidden>
+                <h3>Direct connections only.</h3>
+                <p>Your plan does not include proxy exits yet. Every account uses your own internet.</p>
+              </div>
+            </section>
+
+            <aside class="proxy-side">
+              <section class="panel routes-card" aria-labelledby="routes-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="routes-title">Routes</h2>
+                    <p class="panel-copy">Accounts currently using each proxy.</p>
+                  </div>
+                  <span class="count-pill count-pill-rose" data-routes-pill>0 in use</span>
+                </div>
+                <div class="routes-chart" data-routes-chart></div>
+              </section>
+
+              <section class="panel exit-card" aria-labelledby="exit-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="exit-title">Last exit check.</h2>
+                    <p class="panel-copy" data-last-check-copy>No proxy checked yet</p>
+                  </div>
+                  <span class="live-pill" data-last-check-live hidden>Proxy on</span>
+                </div>
+                <div class="exit-box" data-last-check>
+                  <span class="exit-label">Exit IP</span>
+                  <strong class="exit-ip" data-last-check-ip>Not checked</strong>
+                  <div class="exit-foot">
+                    <span data-last-check-place>Proxy network</span>
+                    <span data-last-check-time>Never</span>
+                  </div>
+                </div>
+                <button class="btn btn-cream btn-small" type="button" data-last-check-again>Check again</button>
+              </section>
+            </aside>
+          </div>
+
+          <div class="notice notice-warn" data-proxy-banner hidden>
+            <span class="notice-icon" aria-hidden="true">!</span>
+            <div>
+              <strong data-proxy-banner-title>Proxy 1 is untested</strong>
+              <p data-proxy-banner-copy>Exit IP pending - run a check before assigning accounts.</p>
+            </div>
+            <button class="btn btn-cream btn-small" type="button" data-proxy-banner-button>Check proxy</button>
+          </div>
+        </section>
+
+        <!-- Activity ------------------------------------------------------->
+        <section class="view" data-view-panel="activity" aria-labelledby="activity-page-title">
+          <div class="page-head">
+            <div class="page-head-copy">
+              <p class="kicker">Activity</p>
+              <h1 class="display page-title" id="activity-page-title">Everything that <em>happened.</em></h1>
+              <p class="page-copy">Session starts, reconnects and kicks - newest first, across every account.</p>
+            </div>
+            <div class="page-actions">
+              <label class="range-select">
+                <span class="sr-only">Activity range</span>
+                <select class="select-control" data-activity-range>
+                  <option value="24h">Last 24 hours</option>
+                  <option value="7d">Last 7 days</option>
+                  <option value="30d">Last 30 days</option>
+                  <option value="all">All time</option>
+                </select>
+              </label>
+              <button class="text-link filters-toggle" type="button" data-filters-toggle aria-expanded="false">Filters <span aria-hidden="true">&#9776;</span></button>
+            </div>
+          </div>
+
+          <section class="stat-strip" aria-label="Activity summary">
+            <div class="stat">
+              <span class="stat-label">Sessions started</span>
+              <strong class="stat-value" data-activity-sessions>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Reconnects</span>
+              <strong class="stat-value" data-activity-reconnects>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Kicks</span>
+              <strong class="stat-value" data-activity-kicks>0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Uptime</span>
+              <strong class="stat-value"><span data-activity-uptime>--</span><small class="stat-percent">%</small></strong>
+            </div>
+          </section>
+
+          <div class="activity-grid">
+            <section class="panel timeline-card" aria-labelledby="timeline-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="display panel-title" id="timeline-title">Timeline.</h2>
+                  <p class="panel-copy" data-activity-copy>All accounts, all routes - the last 24 hours.</p>
+                </div>
+              </div>
+              <div class="timeline" data-timeline></div>
+              <p class="empty-inline" data-timeline-empty hidden>No activity yet. Start an account and the timeline will fill up here.</p>
+            </section>
+
+            <aside class="activity-side">
+              <section class="panel live-card" aria-labelledby="live-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="live-title">Live now.</h2>
+                    <p class="panel-copy" data-live-copy>No accounts are online.</p>
+                  </div>
+                </div>
+                <div class="live-list" data-live-list></div>
+              </section>
+
+              <section class="panel filters-card" data-filters-card aria-labelledby="filters-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="display panel-title" id="filters-title">Filters.</h2>
+                    <p class="panel-copy">Narrow the timeline.</p>
+                  </div>
+                </div>
+                <div class="filters-list">
+                  <label class="filter-row">
+                    <span>Sessions</span>
+                    <span class="filter-meta"><span data-activity-count="session">0</span><input type="checkbox" data-activity-filter="session" checked><i class="check-ui" aria-hidden="true"></i></span>
+                  </label>
+                  <label class="filter-row">
+                    <span>Reconnects</span>
+                    <span class="filter-meta"><span data-activity-count="reconnect">0</span><input type="checkbox" data-activity-filter="reconnect" checked><i class="check-ui" aria-hidden="true"></i></span>
+                  </label>
+                  <label class="filter-row">
+                    <span>Kicks</span>
+                    <span class="filter-meta"><span data-activity-count="kick">0</span><input type="checkbox" data-activity-filter="kick" checked><i class="check-ui" aria-hidden="true"></i></span>
+                  </label>
+                  <label class="filter-row">
+                    <span>Account changes</span>
+                    <span class="filter-meta"><span data-activity-count="account">0</span><input type="checkbox" data-activity-filter="account"><i class="check-ui" aria-hidden="true"></i></span>
+                  </label>
+                  <label class="filter-row">
+                    <span>Proxy changes</span>
+                    <span class="filter-meta"><span data-activity-count="proxy">0</span><input type="checkbox" data-activity-filter="proxy"><i class="check-ui" aria-hidden="true"></i></span>
+                  </label>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Macros --------------------------------------------------------->
+        <section class="view" data-view-panel="macros" aria-labelledby="macros-page-title">
+          <div class="page-head">
+            <div class="page-head-copy">
+              <p class="kicker">Macros</p>
+              <h1 class="display page-title" id="macros-page-title">Macros that <em>run automatically.</em></h1>
+              <p class="page-copy">Pick a preset, tune the trigger and steps, then assign it to any account. Helix keeps it running in the background.</p>
+            </div>
+            <div class="page-actions">
+              <a class="text-link page-link" href="/docs/macros">Docs <span aria-hidden="true">&#8599;</span></a>
+              <button class="btn btn-pink" type="button" data-macro-new>
+                <span class="btn-plus" aria-hidden="true">+</span> New macro
+              </button>
+            </div>
+          </div>
+
+          <section class="stat-strip macro-stat-strip" aria-label="Macro statistics">
+            <div class="stat">
+              <span class="stat-label">Macros</span>
+              <strong class="stat-value" data-macro-stat="macros">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Assigned</span>
+              <strong class="stat-value" data-macro-stat="assigned">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Triggers</span>
+              <strong class="stat-value" data-macro-stat="triggers">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Actions</span>
+              <strong class="stat-value" data-macro-stat="actions">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Daily runs</span>
+              <strong class="stat-value" data-macro-stat="daily">0</strong>
+            </div>
+          </section>
+
+          <div class="macro-embed">
+            <iframe class="macro-frame" src="/macros?embed=1" title="Macro studio" data-macro-frame></iframe>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <div class="app-footer-main">
+            <span class="copyright">&copy; <span data-year>2026</span> Helix</span>
+            <nav class="footer-links" aria-label="Footer">
+              <a href="/">Home</a>
+              <a href="/docs">Docs</a>
+              <a data-discord-link href="https://discord.gg/" target="_blank" rel="noreferrer">Support</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
+
+      <div class="toast-stack" data-toasts aria-live="polite" aria-atomic="false"></div>
+
+      <!-- Console drawer ------------------------------------------------->
+      <div class="drawer" data-console-drawer hidden>
+        <div class="drawer-backdrop" data-close-console></div>
+        <section class="drawer-panel" data-chat-card role="dialog" aria-modal="true" aria-labelledby="console-title">
+          <div class="drawer-head">
+            <div>
+              <p class="kicker">Live console</p>
+              <h2 class="display drawer-title" id="console-title">Console.</h2>
+              <p class="drawer-copy" data-chat-account>Live output from this account</p>
+            </div>
+            <button class="icon-btn" type="button" data-close-console aria-label="Close console">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <div class="drawer-tools">
+            <label class="inline-select">
+              <span class="field-label">Account</span>
+              <select class="select-control" data-chat-account-pick aria-label="Account shown in the console"></select>
+            </label>
+            <span class="tiny-note" data-chat-state>Type in Chat is off</span>
+          </div>
+
+          <div class="console" data-console-log role="log" aria-live="off" aria-relevant="additions" aria-label="Live bot console" tabindex="0">
+            <p class="console-empty" data-console-empty>No output yet. Start the account to see connection, queue, auth and chat lines.</p>
+          </div>
+
+          <form class="chat-form" data-chat-form>
+            <label class="field field-grow">
+              <span class="sr-only">Message to send in game</span>
+              <input class="input" type="text" name="message" maxlength="240" autocomplete="off" placeholder="Type a message or /command..." required>
+            </label>
+            <button class="btn btn-pink btn-small" type="submit">Send</button>
+          </form>
+          <p class="field-hint">Everything the bot logs for this account, newest at the bottom. Turn on Type in Chat in Account settings to send a message or a /command.</p>
+        </section>
+      </div>
+
+      <!-- Link modal ----------------------------------------------------->
+      <div class="modal" data-link-modal hidden>
+        <div class="modal-backdrop" data-close-link></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="link-title">
+          <button class="icon-btn modal-close" type="button" data-close-link aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <p class="kicker">Connect a Minecraft account</p>
+          <h2 class="display modal-title" id="link-title">One code. Then you are in.</h2>
+          <p class="modal-copy">Open the Microsoft sign-in page and enter the code below. Helix never sees your password.</p>
+          <div class="device-code" data-link-code>Preparing your code...</div>
+          <a class="btn btn-pink btn-block" href="#" target="_blank" rel="noreferrer" data-link-url hidden>Open Microsoft sign-in</a>
+          <p class="link-status" data-link-status>Waiting for Microsoft...</p>
+          <p class="inline-error" data-link-error hidden></p>
+          <div class="modal-foot">
+            <span class="micro-label">The code is valid for about 15 minutes</span>
+            <button class="btn btn-ghost btn-small" type="button" data-close-link>Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirm modal -------------------------------------------------->
+      <div class="modal" data-confirm-modal hidden>
+        <div class="modal-backdrop" data-confirm-cancel></div>
+        <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+          <p class="kicker">Please confirm</p>
+          <h2 class="display modal-title" id="confirm-title" data-confirm-title>Unlink this account?</h2>
+          <p class="modal-copy" data-confirm-copy>This stops the session and removes the account from your dashboard.</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost btn-small" type="button" data-confirm-cancel>Keep account</button>
+            <button class="btn btn-danger btn-small" type="button" data-confirm-ok>Unlink account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- License modal -------------------------------------------------->
+      <div class="modal" data-license-modal hidden>
+        <div class="modal-backdrop" data-license-close></div>
+        <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="license-title">
+          <button class="icon-btn modal-close" type="button" data-license-close aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <p class="kicker">Your license</p>
+          <h2 class="display modal-title" id="license-title">Your key and access.</h2>
+          <dl class="license-list">
+            <div><dt>Key</dt><dd data-license-key>--</dd></div>
+            <div><dt>Plan</dt><dd data-license-plan>--</dd></div>
+            <div><dt>Access</dt><dd data-license-status>--</dd></div>
+            <div><dt>Expires</dt><dd data-license-expiry>--</dd></div>
+            <div><dt>Accounts</dt><dd data-license-accounts>--</dd></div>
+            <div><dt>This browser</dt><dd data-license-device>--</dd></div>
+          </dl>
+          <ul class="license-keys" data-license-keys hidden></ul>
+          <p class="modal-copy">Keys are tied to your account. Keep yours private - anyone with the key can use your access.</p>
+          <form class="redeem-form license-add" data-redeem-extra-form novalidate>
+            <label class="field">
+              <span class="field-label">Add another key</span>
+              <span class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="8.2" cy="15.8" r="3.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.8 13.2 7.7-7.7m-2.7 0 2.4 2.4m-5 0 2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <input class="input key-input" type="text" name="key" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="3AB3-481A-F840-18AA" required data-redeem-extra-input>
+              </span>
+            </label>
+            <p class="field-hint">Each key adds its accounts and keeps its own expiry.</p>
+            <p class="form-error" role="alert" data-redeem-extra-error hidden></p>
+            <button class="btn btn-cream btn-block" type="submit" data-redeem-extra-submit>
+              <span class="btn-label">Add key</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <div class="modal-actions">
+            <button class="btn btn-ghost btn-small" type="button" data-license-close>Close</button>
+            <a class="btn btn-cream btn-small" href="/pricing">Get more time</a>
+          </div>
+        </div>
+      </div>
+
+      <script src="/app-config.js" defer></script>
+      <script src="/assets/device.js?v=20261116-device" defer></script>
+      <script src="/assets/site.js" defer></script>
+      <script src="/assets/dashboard.js?v=20261121-gen1" defer></script>
+    </body>
+</html>

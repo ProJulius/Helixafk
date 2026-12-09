@@ -1,4 +1,0 @@
-# Helix AFK
-
-User-agent: *
-Allow: /
