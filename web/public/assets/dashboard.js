@@ -2085,7 +2085,7 @@
 
   function askUnlink() {
     const account = selectedAccount()
-    if (!account) return {
+    if (!account) return
     openConfirm({
       title: `Unlink ${accountName(account)}?`,
       copy: account.bedrockChildKey
