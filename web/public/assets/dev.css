@@ -185,6 +185,7 @@ button { font-family: inherit; }
   padding: 0 7px;
 }
 .btn-ghost:hover { background: var(--soft); border-color: transparent; color: var(--ink); }
+.btn-ghost.is-danger:hover { background: #fff5f4; color: var(--red); }
 
 .link-btn {
   border: 0;

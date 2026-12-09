@@ -12,7 +12,9 @@
  * be served from a cache.
  */
 
-const VERSION = 'v1'
+// v2: scripts and styles are network-first. v1 served them cache-first, which
+// kept a broken /assets/dashboard.js in browsers until a hard refresh.
+const VERSION = 'v2'
 const SHELL = 'helix-shell-' + VERSION
 const PAGES = 'helix-pages-' + VERSION
 const ASSETS = 'helix-assets-' + VERSION
@@ -101,7 +103,36 @@ async function handleNavigation(event) {
   }
 }
 
-/** Cache first, refresh in the background: assets are content-addressed. */
+/**
+ * Network first for files that keep their URL across deploys.
+ *
+ * Scripts and styles outside `/_astro/` are edited in place, so a cached copy
+ * may be out of date. The cached copy is only a fallback when the origin is
+ * slow or down.
+ */
+async function handleMutableAsset(request) {
+  const cache = await caches.open(ASSETS)
+  // `no-cache` makes the browser revalidate with the server (a bodyless 304
+  // when unchanged) instead of trusting its own HTTP cache.
+  const network = fetch(request, { cache: 'no-cache' }).then((response) => {
+    if (response && response.ok) cache.put(request, response.clone()).catch(() => {})
+    return response
+  })
+  network.catch(() => {})
+
+  const timer = withTimeout(NAV_TIMEOUT_MS)
+  try {
+    return await Promise.race([network, timer.promise])
+  } catch (_) {
+    const cached = await cache.match(request)
+    if (cached) return cached
+    return network
+  } finally {
+    timer.cancel()
+  }
+}
+
+/** Cache first, refresh in the background: for content-addressed files. */
 async function handleAsset(request) {
   const cache = await caches.open(ASSETS)
   const cached = await cache.match(request)
@@ -127,6 +158,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   const destination = request.destination
+  const hashed = url.pathname.startsWith('/_astro/')
+  if (!hashed && (destination === 'script' || destination === 'style' || destination === 'manifest')) {
+    event.respondWith(handleMutableAsset(request))
+    return
+  }
   if (
     destination === 'image' ||
     destination === 'style' ||

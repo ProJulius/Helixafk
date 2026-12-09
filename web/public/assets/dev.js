@@ -528,6 +528,7 @@
     if (account.edition === 'java' && !account.parentAuthKey && !account.bedrockChildKey) {
       box.appendChild(actionButton('+ Bedrock', 'btn btn-sm btn-ghost', 'bedrock', key, working))
     }
+    box.appendChild(actionButton('Remove', 'btn btn-sm btn-ghost is-danger', 'remove', key, working, 'Remove this account'))
     actions.appendChild(box)
     tr.appendChild(actions)
     return tr
@@ -616,6 +617,10 @@
       cashoutOne(key)
       return
     }
+    if (action === 'remove') {
+      removeAccount(key)
+      return
+    }
     setBusy(key, true)
     var path =
       action === 'bedrock'
@@ -636,6 +641,65 @@
       .finally(function () {
         setBusy(key, false)
       })
+  }
+
+  /**
+   * Ask, then unlink one account. The server stops its session, removes it
+   * (and its Bedrock sub-account) and clears its saved Microsoft sign-in.
+   */
+  function removeAccount(key) {
+    var account = ((state && state.accounts) || []).find(function (entry) {
+      return entry.authKey === key
+    })
+    if (!account) {
+      flashModal('Account missing', 'That account is no longer linked.')
+      return
+    }
+    var name = account.label || account.username || key
+    var child = ((state && state.accounts) || []).find(function (entry) {
+      return entry.parentAuthKey === key
+    })
+    var copy = child
+      ? 'This stops ' + name + ' and removes it and its Bedrock sub-account from Helix, with their saved sign-in. Stars already earned stay in the totals.'
+      : 'This stops ' + name + ' and removes it from Helix, with its saved sign-in. Stars already earned stay in the totals.'
+    openModal('Remove ' + name + '?', copy)
+
+    var body = $('modal-body')
+    var status = el('div', 'command-status')
+    status.setAttribute('role', 'status')
+    var foot = el('div', 'modal-foot')
+    var cancel = el('button', 'btn', 'Cancel')
+    cancel.type = 'button'
+    var confirm = el('button', 'btn btn-danger', 'Remove account')
+    confirm.type = 'button'
+    foot.appendChild(cancel)
+    foot.appendChild(confirm)
+    body.appendChild(status)
+    body.appendChild(foot)
+    cancel.focus()
+
+    cancel.addEventListener('click', closeModal)
+    confirm.addEventListener('click', function () {
+      confirm.disabled = true
+      cancel.disabled = true
+      confirm.textContent = 'Removing…'
+      setBusy(key, true)
+      api('/api/account/' + encodeURIComponent(key), { method: 'DELETE' })
+        .then(function () {
+          closeModal()
+          return refresh()
+        })
+        .catch(function (err) {
+          status.className = 'command-status is-error'
+          status.textContent = err.message
+          confirm.disabled = false
+          cancel.disabled = false
+          confirm.textContent = 'Remove account'
+        })
+        .finally(function () {
+          setBusy(key, false)
+        })
+    })
   }
 
   function cashoutOne(key) {

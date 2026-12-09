@@ -1306,7 +1306,18 @@ async function main() {
       JSON.stringify(devProxy)
     )
     store.releaseProxy(3, OTHER)
-    store.removeAccount && store.removeAccount('dev-1', 'dev-proxy-key')
+
+    // The dev page's Remove button reuses the account route with the dev header.
+    const devRemove = await request(base, '/api/account/dev-proxy-key', {
+      cookie: both,
+      method: 'DELETE',
+      headers: { 'X-Helix-Device': device, 'X-Helix-Dev': '1' },
+    })
+    check(
+      'the dev page can remove a dev account',
+      devRemove.response.status === 200 && !store.account('dev-1', 'dev-proxy-key'),
+      `${devRemove.response.status} ${JSON.stringify(devRemove.data)}`
+    )
 
     // The bug this replaces: a dev token used to land in `helix_session`, so
     // the customer looked signed in but every account was gone. A dev token in
