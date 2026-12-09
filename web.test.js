@@ -1280,6 +1280,34 @@ async function main() {
       devMe.response.status === 200 && devMe.data?.user?.discordId === 'dev-1'
     )
 
+    // Dev accounts route through the provider (Webshare) pool. The customer
+    // claim check on every dashboard load must leave those routes alone: it
+    // used to switch them off, which put several dev accounts on one shared IP
+    // where Hugo SMP pays only one of them.
+    store.addAccount('dev-1', 'dev-proxy-key', { username: 'DevProxyPlayer' })
+    store.setAccountProxy('dev-1', 'dev-proxy-key', {
+      enabled: true,
+      egress: 3,
+      external: true,
+      provider: 'webshare',
+    })
+    store.claimProxy(3, OTHER)
+    const devReload = await request(base, '/api/me', {
+      cookie: both,
+      headers: { 'X-Helix-Device': device, 'X-Helix-Dev': '1' },
+    })
+    const devProxy = (store.account('dev-1', 'dev-proxy-key') || {}).proxy || {}
+    check(
+      'a dev dashboard load keeps the dev account on its own provider proxy',
+      devReload.response.status === 200 &&
+        devProxy.enabled === true &&
+        devProxy.egress === 3 &&
+        devProxy.external === true,
+      JSON.stringify(devProxy)
+    )
+    store.releaseProxy(3, OTHER)
+    store.removeAccount && store.removeAccount('dev-1', 'dev-proxy-key')
+
     // The bug this replaces: a dev token used to land in `helix_session`, so
     // the customer looked signed in but every account was gone. A dev token in
     // the customer cookie must now be ignored outright.

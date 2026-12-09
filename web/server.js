@@ -1289,6 +1289,10 @@ function createWebServer(options) {
       ) {
         continue
       }
+      // Provider-pool (dev) routes have their own index space and never use
+      // the local claim table. Checking them against it switched dev accounts
+      // to direct whenever a customer held the local exit with the same number.
+      if (setting.external === true) continue
       const index = Number(setting.egress)
       if (!Number.isInteger(index)) continue
       const owner = proxyOwnerOf(index)
