@@ -263,13 +263,9 @@ class CashoutManager {
     this.settings = options.settings || new CashoutStore({ file: options.file, now: options.now })
     this.now = typeof options.now === 'function' ? options.now : Date.now
     this.sleep = typeof options.sleep === 'function' ? options.sleep : (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-    // Default to no queue: every selected account signs in and cashes out at
- // once. A positive option throttles it deliberately (tests use 1).
- const requestedConcurrency = Number(options.concurrency)
- this.concurrency =
- Number.isFinite(requestedConcurrency) && requestedConcurrency > 0
- ? Math.max(1, Math.floor(requestedConcurrency))
- : Number.MAX_SAFE_INTEGER
+    // Cap simultaneous cashouts: the site shares this Node process, and
+    // signing every account in at once starves the event loop (lag).
+    this.concurrency = Math.max(1, Math.floor(Number(options.concurrency)) || 3)
     this.maxPurchases = Math.max(1, Number(options.maxPurchases) || MAX_PURCHASES)
     this.windowMs = Math.max(250, Number(options.windowMs) || 5000)
     this.clickSettleMs = Math.max(0, Number(options.clickSettleMs) || 250)
