@@ -1077,6 +1077,10 @@ class CashoutManager {
       timer = setTimeout(() => finish(rejectPromise, new Error('The server did not open the expected shop menu.')), timeoutMs)
       if (timer && typeof timer.unref === 'function') timer.unref()
     })
+    // Callers that bail out early (e.g. sendChat throws because the account
+    // dropped) never await this; without a handler the rejection crashes into
+    // crash.log as "unhandled rejection". Awaiting callers still see it.
+    promise.catch(() => {})
     if (!fresh) {
       const current = bot && bot.currentWindow
       if (current && predicate(current)) finish(resolvePromise, current)

@@ -984,6 +984,9 @@ class CustomMacroManager {
       includesText(text, macro.trigger.match)
     )
 
+    // The session lookup walks the store for every chat line of every account
+    // (~2% of the Pi's CPU); skip it when no 'called' macro could use it.
+    if (!this._enabled(userId, 'called').length) return
     const session = this._session(userId, authKey)
     const username = (session && session.username) || payload.username || ''
     this._dispatch(userId, authKey, 'called', (macro) => {

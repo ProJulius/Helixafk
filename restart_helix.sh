@@ -23,7 +23,10 @@ fi
 tmux kill-session -t helix 2>/dev/null || true
 
 echo "--- starting helix ---"
-tmux new-session -d -s helix -c /home/ivan/updated 'node index.js >> /home/ivan/updated/bot.out.log 2>&1'
+# Node 22 (installed in ~/node22) is faster than the system Node 18; rollback: NODE=node.
+# A bigger young-generation space means fewer garbage-collection pauses.
+NODE=/home/ivan/node22/bin/node
+tmux new-session -d -s helix -c /home/ivan/updated "NODE_OPTIONS=--max-semi-space-size=32 $NODE index.js >> /home/ivan/updated/bot.out.log 2>&1"
 sleep 10
 
 PID=$(pgrep -f 'node index.js' | head -1)
