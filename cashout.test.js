@@ -177,6 +177,7 @@ function managerFor(session, successes, extra = {}) {
     mainReleaseDelayMs: 1,
     mainReleasePollMs: 1,
     mainReleaseTimeoutMs: 1000,
+    mainJoinGraceMs: 1,
     ...extra,
   })
 }
