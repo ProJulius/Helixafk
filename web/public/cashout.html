@@ -67,6 +67,17 @@
             <p class="hint" id="main-hint">
               Saved once and reused as the <code>/tpa</code> destination. If it is one of your farm accounts, cashout stops it for you and restarts it afterwards. You can change it later.
             </p>
+            <label for="tpa-limit" style="margin-top: 12px">TPA at once</label>
+            <div class="cashout-main-row">
+              <select class="field" id="tpa-limit" name="tpaLimit" aria-describedby="tpa-hint">
+                <option value="1">1 account</option>
+                <option value="2">2 accounts</option>
+                <option value="3">3 accounts</option>
+              </select>
+            </div>
+            <p class="hint" id="tpa-hint">
+              How many accounts send <code>/tpa</code> at the same time. The next one waits until an account that already teleported is dead. Saved with Save or when you start.
+            </p>
           </form>
 
           <div class="cashout-controls">
@@ -129,6 +140,6 @@
       </main>
     </div>
 
-    <script src="/assets/cashout.js?v=20261129-3"></script>
+    <script src="/assets/cashout.js?v=20261211-1"></script>
   </body>
 </html>

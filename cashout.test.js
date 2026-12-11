@@ -389,6 +389,77 @@ async function main() {
   )
   check('does not reset the session for a stopped run', completedStops === 0, `completedStops=${completedStops}`)
 
+  // TPA at once: three alts cash out together, but only tpaLimit may have a
+  // /tpa open; the next waits until one of those is dead.
+  async function tpaRun(limit) {
+    let open = 0
+    let most = 0
+    const sessions = {}
+    for (const key of ['t1', 't2', 't3']) {
+      const s = makeSession({ successes: 0 })
+      const send = s.sendChat
+      s.sendChat = (text) => {
+        if (!String(text).startsWith('/tpa ')) return send(text)
+        s.sent.push(text)
+        open += 1
+        most = Math.max(most, open)
+        setTimeout(() => {
+          open -= 1
+          s.emit('death')
+        }, 80)
+        return text
+      }
+      sessions[key] = s
+    }
+    const settings = new CashoutStore({ file: path.join(root, 'tpa-' + limit + '.json') })
+    if (limit) settings.setTpaLimit(USER, limit)
+    const tpaManager = new CashoutManager({
+      slots: {
+        accountSession: (userId, ref) => sessions[String(ref)] || null,
+        startAccount: () => ({ ok: true }),
+        stopAccount: () => ({ ok: true }),
+      },
+      store: {
+        accounts: () => [
+          { authKey: 't1', username: 'AltA', edition: 'java' },
+          { authKey: 't2', username: 'AltB', edition: 'java' },
+          { authKey: 't3', username: 'AltC', edition: 'java' },
+        ],
+      },
+      settings,
+      concurrency: 3,
+      windowMs: 250,
+      clickSettleMs: 1,
+      confirmWaitMs: 5,
+      spawnWaitMs: 1,
+      afkDelayMs: 5,
+      mainReleasePollMs: 1,
+      mainJoinGraceMs: 1,
+    })
+    const result = tpaManager.start(USER, 'SomeOtherMain')
+    let sawWaiting = false
+    await waitFor(() => {
+      const snap = tpaManager.snapshot(USER)
+      if (snap.accounts.some((a) => a.phase === 'waiting-tpa')) sawWaiting = true
+      return snap.running === false
+    }, 8000)
+    const tpas = Object.values(sessions).filter((s) => s.sent.some((line) => line === '/tpa SomeOtherMain')).length
+    return { result, most, tpas, sawWaiting, limitShown: tpaManager.snapshot(USER).tpaLimit, saved: settings.getTpaLimit(USER) }
+  }
+  const one = await tpaRun(1)
+  check('TPA at once 1: never more than one open /tpa', one.most === 1 && one.tpas === 3, JSON.stringify(one))
+  check('TPA at once 1: the others show waiting for a slot', one.sawWaiting === true)
+  check('saving the main username keeps the TPA limit', one.saved === 1 && one.limitShown === 1, JSON.stringify(one))
+  const all = await tpaRun(0)
+  check('default TPA at once is 3', all.most === 3 && all.limitShown === 3, JSON.stringify(all))
+  let rejected = false
+  try {
+    new CashoutStore({ file: path.join(root, 'tpa-bad.json') }).setTpaLimit(USER, 4)
+  } catch (_) {
+    rejected = true
+  }
+  check('rejects a TPA limit above 3', rejected)
+
   console.log(`\n${pass} passed, ${fail} failed`)
   process.exitCode = fail ? 1 : 0
 }

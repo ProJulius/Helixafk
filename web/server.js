@@ -1965,6 +1965,7 @@ function createWebServer(options) {
       const body = await readJson(req)
       try {
         const mainUsername = cashout.saveMainUsername(identity.id, body.mainUsername)
+        if (body.tpaLimit !== undefined) cashout.saveTpaLimit(identity.id, body.tpaLimit)
         return json(res, 200, { ok: true, mainUsername, ...cashout.snapshot(identity.id) })
       } catch (err) {
         throw new ApiError(400, err.message)
@@ -1975,6 +1976,13 @@ function createWebServer(options) {
       const { identity } = devSession(req, res)
       const body = await readJson(req)
       const authKey = body && body.authKey ? String(body.authKey) : null
+      if (body.tpaLimit !== undefined) {
+        try {
+          cashout.saveTpaLimit(identity.id, body.tpaLimit)
+        } catch (err) {
+          throw new ApiError(400, err.message)
+        }
+      }
       const result = cashout.start(identity.id, body.mainUsername, authKey ? { authKeys: [authKey] } : {})
       if (!result.ok) throw new ApiError(400, result.error || 'Could not start cashout.')
       return json(res, 200, { ok: true, ...result.state })

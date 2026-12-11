@@ -208,6 +208,9 @@ function isNoStarsMessage(value) {
   return /\b(?:0|zero)\s+(?:stars?|sterne?|sterren?)\b/.test(text)
 }
 
+// Cashout runs 3 accounts at once (see concurrency), so more TPAs than that never happen.
+const MAX_TPA_LIMIT = 3
+
 class CashoutStore {
   constructor(options = {}) {
     this.file = options.file || path.join(__dirname, '..', 'data', 'cashout.json')
@@ -246,9 +249,25 @@ class CashoutStore {
   set(userId, value) {
     const name = cleanMainUsername(value)
     if (!name) throw new Error('Enter a Minecraft username (letters, numbers and _ only).')
-    this.data.users[String(userId)] = { mainUsername: name, updatedAt: this.now() }
+    this.data.users[String(userId)] = { ...this.data.users[String(userId)], mainUsername: name, updatedAt: this.now() }
     this.save()
     return name
+  }
+
+  /** How many accounts may have a /tpa open at once (1-3), or null when never saved. */
+  getTpaLimit(userId) {
+    const entry = this.data.users[String(userId)]
+    return entry && Number.isInteger(entry.tpaLimit) ? entry.tpaLimit : null
+  }
+
+  setTpaLimit(userId, value) {
+    const limit = Number(value)
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_TPA_LIMIT) {
+      throw new Error('TPA at once must be a whole number from 1 to ' + MAX_TPA_LIMIT + '.')
+    }
+    this.data.users[String(userId)] = { ...this.data.users[String(userId)], tpaLimit: limit, updatedAt: this.now() }
+    this.save()
+    return limit
   }
 }
 
@@ -320,6 +339,14 @@ class CashoutManager {
     return this.settings.set(String(userId), value)
   }
 
+  tpaLimit(userId) {
+    return this.settings.getTpaLimit(String(userId)) || MAX_TPA_LIMIT
+  }
+
+  saveTpaLimit(userId, value) {
+    return this.settings.setTpaLimit(String(userId), value)
+  }
+
   _skipReason(account, mainUsername) {
     const username = String(account.username || account.authKey || 'account')
     if (mainUsername && username.toLowerCase() === mainUsername.toLowerCase()) return 'main-account'
@@ -367,6 +394,7 @@ class CashoutManager {
       const accounts = this._previewAccounts(id, mainUsername)
       return {
         mainUsername: mainUsername || null,
+        tpaLimit: this.tpaLimit(id),
         running: false,
         scope: 'all',
         startedAt: null,
@@ -387,13 +415,14 @@ class CashoutManager {
     const summary = {
       total: accounts.length,
       done: accounts.filter((a) => a.phase === 'done').length,
-      waiting: accounts.filter((a) => a.phase === 'waiting-main' || a.phase === 'waiting-death' || a.phase === 'respawning').length,
+      waiting: accounts.filter((a) => a.phase === 'waiting-tpa' || a.phase === 'waiting-main' || a.phase === 'waiting-death' || a.phase === 'respawning').length,
       errors: accounts.filter((a) => a.phase === 'error').length,
       purchases: accounts.reduce((sum, a) => sum + a.purchases, 0),
       starsSpent: accounts.reduce((sum, a) => sum + a.starsSpent, 0),
     }
     return {
       mainUsername: mainUsername || null,
+      tpaLimit: runtime.tpaLimit,
       running: !!runtime.running,
       scope: runtime.selection ? 'single' : 'all',
       startedAt: runtime.startedAt || null,
@@ -439,6 +468,8 @@ class CashoutManager {
       next: 0,
       mainEntry: null,
       selection: requested ? [...requested] : null,
+      tpaLimit: this.tpaLimit(id),
+      tpaOpen: 0,
     }
     for (const account of accounts) {
       const username = String(account.username || account.authKey || 'account')
@@ -804,6 +835,12 @@ class CashoutManager {
 
   async _cashoutOne(runtime, entry) {
     let session = null
+    let tpaSlot = false
+    const releaseTpa = () => {
+      if (!tpaSlot) return
+      tpaSlot = false
+      runtime.tpaOpen -= 1
+    }
     try {
       if (runtime.stopped) return
       this._set(entry, 'starting', 'Starting account…')
@@ -831,6 +868,19 @@ class CashoutManager {
        // the same Hugo sub-server, so a real main in the lobby looks offline to
        // an alt sitting in an AFK arena. Send the request and trust the server's
        // rejection if the name really is not online.
+       // Only tpaLimit accounts may have a /tpa open at once (fewer teleports
+       // look less like a bot farm). A slot frees once that account is dead.
+       while (runtime.tpaOpen >= runtime.tpaLimit) {
+         if (runtime.stopped || this.runtime.get(runtime.id) !== runtime) return
+         if (entry.phase !== 'waiting-tpa') {
+           this._set(entry, 'waiting-tpa', 'Waiting for a TPA slot (' + runtime.tpaLimit + ' at a time)…')
+         }
+         await this.sleep(Math.max(100, this.mainReleasePollMs))
+       }
+       if (runtime.stopped) return
+       runtime.tpaOpen += 1
+       tpaSlot = true
+
        this._set(entry, 'waiting-main', 'Waiting for ' + runtime.mainUsername + ' to join the server…')
        await this._waitForMainBriefly(runtime, session)
        if (runtime.stopped) return
@@ -886,6 +936,7 @@ class CashoutManager {
       }
       this._set(entry, 'waiting-death', 'TPA sent. Accept it on ' + runtime.mainUsername + ' and kill this account.')
       const result = await death.promise
+      releaseTpa()
       if (result === 'death') await this._returnToAfk(runtime, entry, session)
       else if (result === 'offline') this._set(entry, 'error', 'The account disconnected before the TPA could be accepted.')
       else if (result === 'timeout') this._set(entry, 'error', 'TPA sent, but the account was not killed in time.')
@@ -895,6 +946,7 @@ class CashoutManager {
         if (session) this._restoreOne(session)
       }
     } finally {
+      releaseTpa()
       if (session) this._closeWindow(session)
     }
   }

@@ -71,6 +71,7 @@
       shopping: 'Shopping',
       buying: 'Buying',
       tpa: 'Sending TPA',
+      'waiting-tpa': 'Waiting for TPA slot',
       'waiting-main': 'Waiting for main',
       'waiting-death': 'Waiting for death',
       respawning: 'Respawned',
@@ -131,6 +132,9 @@
     $('sum-done').textContent = fmtInt(summary.done)
     var input = $('main-username')
     if (document.activeElement !== input) input.value = state.mainUsername || ''
+    var tpa = $('tpa-limit')
+    if (document.activeElement !== tpa && !tpaDirty && state.tpaLimit) tpa.value = String(state.tpaLimit)
+    tpa.disabled = busy
     var hasMain = String(input.value || state.mainUsername || '').trim().length > 0
     $('start-cashout').disabled = busy || state.running || !hasMain
     $('save-main').disabled = busy
@@ -166,6 +170,13 @@
     }, POLL_MS)
   }
 
+  // a pick the user has not saved yet must survive the 2-second refresh
+  var tpaDirty = false
+
+  function tpaLimit() {
+    return Number($('tpa-limit').value) || 3
+  }
+
   function saveMain() {
     var value = String($('main-username').value || '').trim()
     if (!value) {
@@ -176,9 +187,10 @@
     render()
     return api('/api/dev/cashout/main', {
       method: 'POST',
-      body: JSON.stringify({ mainUsername: value }),
+      body: JSON.stringify({ mainUsername: value, tpaLimit: tpaLimit() }),
     })
       .then(function (body) {
+        tpaDirty = false
         state = body
         $('cashout-note').textContent = ''
         render()
@@ -206,9 +218,10 @@
     render()
     api('/api/dev/cashout/start', {
       method: 'POST',
-      body: JSON.stringify({ mainUsername: value }),
+      body: JSON.stringify({ mainUsername: value, tpaLimit: tpaLimit() }),
     })
       .then(function (body) {
+        tpaDirty = false
         state = body
         render()
       })
@@ -261,6 +274,10 @@
       if (!state) return
       var hasMain = String($('main-username').value || '').trim().length > 0
       $('start-cashout').disabled = busy || state.running || !hasMain
+    })
+
+    $('tpa-limit').addEventListener('change', function () {
+      tpaDirty = true
     })
 
     $('start-cashout').addEventListener('click', startCashout)
